@@ -32,10 +32,10 @@ export function getVolumeColor(volume: number): string {
  */
 export function getVolumeTrackStyle(volume: number, isMuted: boolean): React.CSSProperties {
   const fillPercent = Math.max(0, Math.min(100, (volume / 2) * 100));
-  const color = isMuted ? '#64748b' : getVolumeColor(volume);
+  const color = isMuted ? '#52525b' : getVolumeColor(volume);
 
   return {
-    accentColor: isMuted ? '#94a3b8' : color,
-    background: `linear-gradient(to right, ${color} 0%, ${color} ${fillPercent}%, #334155 ${fillPercent}%, #334155 100%)`,
+    accentColor: isMuted ? '#71717a' : color,
+    background: `linear-gradient(to right, ${color} 0%, ${color} ${fillPercent}%, #27272c ${fillPercent}%, #27272c 100%)`,
   };
 }

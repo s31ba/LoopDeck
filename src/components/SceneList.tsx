@@ -172,21 +172,21 @@ export const SceneList: React.FC<SceneListProps> = ({
     : scenes;
 
   return (
-    <div className="w-full bg-slate-900/90 border border-slate-800/80 rounded-2xl p-5 shadow-xl backdrop-blur-md flex flex-col gap-4">
+    <div className="w-full bg-[#141417] border border-[#24242a] rounded-xl p-5 flex flex-col gap-4">
       {/* Header Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800/80 pb-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#24242a] pb-4">
         <div className="flex items-center gap-3">
-          <div className="p-2 rounded-xl bg-gradient-to-tr from-cyan-500/20 to-indigo-500/20 text-cyan-400 border border-cyan-500/30">
-            <Layers className="w-4 h-4" />
+          <div className="p-2 rounded-lg bg-[#1c1c21] text-blue-400 border border-[#2a2a31]">
+            <Layers className="w-4 h-4 stroke-[1.75]" />
           </div>
           <div>
-            <h2 className="text-base font-extrabold text-white tracking-wide flex items-center gap-2">
+            <h2 className="text-base font-semibold text-zinc-100 tracking-wide flex items-center gap-2">
               Performance Scene Sampler
-              <span className="text-xs font-mono font-bold px-2 py-0.5 rounded-full bg-slate-800 text-cyan-300 border border-slate-700">
+              <span className="text-xs font-mono font-medium px-2 py-0.5 rounded-md bg-[#1c1c21] text-zinc-300 border border-[#2a2a31]">
                 {scenes.length} {scenes.length === 1 ? 'scene' : 'scenes'}
               </span>
             </h2>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-zinc-500">
               Manage scene ranges, key mappings, and loop configurations
             </p>
           </div>
@@ -196,23 +196,23 @@ export const SceneList: React.FC<SceneListProps> = ({
         <div className="flex items-center gap-2.5 flex-wrap">
           {/* Filter Tabs if multiple videos */}
           {videos.length > 1 && (
-            <div className="flex items-center bg-slate-950 p-1 rounded-xl border border-slate-800 text-xs">
+            <div className="flex items-center bg-[#0e0e11] p-1 rounded-lg border border-[#24242a] text-xs">
               <button
                 onClick={() => setFilterMode('all')}
-                className={`px-3 py-1 rounded-lg font-bold transition-all ${
+                className={`px-3 py-1 rounded-md font-medium transition-colors ${
                   filterMode === 'all'
-                    ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 shadow-sm'
-                    : 'text-slate-400 hover:text-white'
+                    ? 'bg-blue-500/15 text-blue-300 border border-blue-500/40'
+                    : 'text-zinc-400 hover:text-zinc-100 border border-transparent'
                 }`}
               >
                 All Videos ({scenes.length})
               </button>
               <button
                 onClick={() => setFilterMode('current')}
-                className={`px-3 py-1 rounded-lg font-bold transition-all ${
+                className={`px-3 py-1 rounded-md font-medium transition-colors ${
                   filterMode === 'current'
-                    ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 shadow-sm'
-                    : 'text-slate-400 hover:text-white'
+                    ? 'bg-blue-500/15 text-blue-300 border border-blue-500/40'
+                    : 'text-zinc-400 hover:text-zinc-100 border border-transparent'
                 }`}
               >
                 Current Video ({scenes.filter((s) => s.videoId === activeVideoId).length})
@@ -225,10 +225,10 @@ export const SceneList: React.FC<SceneListProps> = ({
             <button
               onClick={() => setIsConfirmRemoveAllOpen(true)}
               disabled={scenes.length === 0}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 active:bg-rose-500/35 text-rose-300 hover:text-rose-100 border border-rose-500/30 hover:border-rose-500/50 text-xs font-bold transition-all shadow-sm disabled:opacity-40 disabled:pointer-events-none cursor-pointer"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-red-500/10 hover:bg-red-500/20 active:bg-red-500/25 text-red-400 hover:text-red-300 border border-red-500/25 hover:border-red-500/45 text-xs font-medium transition-colors disabled:opacity-40 disabled:pointer-events-none cursor-pointer"
               title="Remove all scenes"
             >
-              <Trash2 className="w-3.5 h-3.5 text-rose-400" />
+              <Trash2 className="w-3.5 h-3.5 stroke-[1.75]" />
               <span>Remove All Scene</span>
             </button>
           )}
@@ -237,14 +237,14 @@ export const SceneList: React.FC<SceneListProps> = ({
 
       {/* Duplicate Hotkey Alert */}
       {duplicateHotkeys.length > 0 && (
-        <div className="flex items-center gap-3 p-3.5 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-200 text-xs shadow-md">
+        <div className="flex items-center gap-3 p-3 rounded-lg bg-amber-500/10 border border-amber-500/35 text-amber-200 text-xs">
           <span title="Duplicate hotkey collision">
-            <AlertTriangle className="w-5 h-5 shrink-0 text-amber-400" />
+            <AlertTriangle className="w-4 h-4 shrink-0 text-amber-400 stroke-[1.75]" />
           </span>
           <div>
-            <strong className="text-white font-bold">Hotkey conflict detected:</strong> Multiple scenes share the key{' '}
+            <strong className="text-amber-100 font-semibold">Hotkey conflict detected:</strong> Multiple scenes share the key{' '}
             {duplicateHotkeys.map((k) => (
-              <span key={k} className="mx-1 px-2 py-0.5 bg-amber-400/20 text-amber-300 rounded-md font-mono font-extrabold border border-amber-400/30">
+              <span key={k} className="mx-1 px-1.5 py-0.5 bg-amber-500/15 text-amber-300 rounded font-mono font-semibold border border-amber-500/30">
                 [{k}]
               </span>
             ))}
@@ -255,21 +255,21 @@ export const SceneList: React.FC<SceneListProps> = ({
 
       {/* Listening Mode Banner */}
       {listeningSceneId && (
-        <div className="p-4 bg-gradient-to-r from-indigo-950/90 to-purple-950/90 border border-indigo-500/60 rounded-xl flex items-center justify-between text-xs text-indigo-100 shadow-xl animate-pulse">
+        <div className="p-3.5 bg-blue-950/50 border border-blue-500/45 rounded-lg flex items-center justify-between text-xs text-blue-100">
           <div className="flex items-center gap-3">
-            <div className="p-2 rounded-lg bg-indigo-500/20 text-indigo-300 border border-indigo-400/30">
-              <Key className="w-4 h-4 animate-bounce" />
+            <div className="p-2 rounded-lg bg-blue-500/15 text-blue-300 border border-blue-500/30">
+              <Key className="w-4 h-4 stroke-[1.75]" />
             </div>
             <div>
-              <strong className="text-sm font-bold text-white block">Press any keyboard key now...</strong>
-              <span className="text-indigo-300 text-xs">
+              <strong className="text-sm font-semibold text-zinc-100 block">Press any keyboard key now...</strong>
+              <span className="text-blue-200/80 text-xs">
                 Supports 0-9, A-Z, F1-F12, Space, Arrow keys. Press <strong>Esc</strong> to cancel.
               </span>
             </div>
           </div>
           <button
             onClick={() => setListeningSceneId(null)}
-            className="text-xs bg-slate-800 hover:bg-slate-700 px-3 py-1.5 rounded-lg text-white font-semibold border border-slate-700 transition-colors"
+            className="text-xs bg-[#1c1c21] hover:bg-[#26262d] px-3 py-1.5 rounded-lg text-zinc-100 font-medium border border-[#2e2e36] transition-colors"
           >
             Cancel
           </button>
@@ -278,32 +278,32 @@ export const SceneList: React.FC<SceneListProps> = ({
 
       {/* Scenes Table */}
       <div className="overflow-x-auto">
-        <table className="w-full text-left text-xs text-slate-300 border-collapse">
+        <table className="w-full text-left text-xs text-zinc-300 border-collapse">
           <thead>
-            <tr className="border-b border-slate-800 text-[11px] font-bold text-slate-400 uppercase tracking-wider">
-              <th className="py-3 px-3 w-12 text-center">#</th>
-              <th className="py-3 px-3 w-28">Thumbnail</th>
-              <th className="py-3 px-3 w-24">Hotkey</th>
-              {videos.length > 1 && <th className="py-3 px-3">Video</th>}
-              <th className="py-3 px-3">Scene Name</th>
-              <th className="py-3 px-3">Start Time</th>
-              <th className="py-3 px-3">End Time</th>
-              <th className="py-3 px-3">Duration</th>
-              <th className="py-3 px-3 text-center">Loop</th>
-              <th className="py-3 px-3 text-right">Actions</th>
+            <tr className="bg-[#18181c] border-b border-[#24242a] text-[11px] font-semibold text-zinc-500 uppercase tracking-wider">
+              <th className="py-2.5 px-3 w-12 text-center">#</th>
+              <th className="py-2.5 px-3 w-28">Thumbnail</th>
+              <th className="py-2.5 px-3 w-24">Hotkey</th>
+              {videos.length > 1 && <th className="py-2.5 px-3">Video</th>}
+              <th className="py-2.5 px-3">Scene Name</th>
+              <th className="py-2.5 px-3">Start Time</th>
+              <th className="py-2.5 px-3">End Time</th>
+              <th className="py-2.5 px-3">Duration</th>
+              <th className="py-2.5 px-3 text-center">Loop</th>
+              <th className="py-2.5 px-3 text-right">Actions</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-800/60 font-medium">
+          <tbody className="divide-y divide-[#1f1f24] font-medium">
             {displayedScenes.length === 0 ? (
               <tr>
-                <td colSpan={videos.length > 1 ? 10 : 9} className="py-12 text-center text-slate-400">
+                <td colSpan={videos.length > 1 ? 10 : 9} className="py-12 text-center text-zinc-500">
                   <div className="flex flex-col items-center justify-center gap-2">
-                    <span className="p-3 rounded-2xl bg-slate-800/80 text-cyan-400">
-                      <Sparkles className="w-6 h-6" />
+                    <span className="p-3 rounded-xl bg-[#1c1c21] text-zinc-400 border border-[#2a2a31]">
+                      <Sparkles className="w-5 h-5 stroke-[1.5]" />
                     </span>
-                    <span className="text-sm font-semibold text-slate-300">No scenes created yet</span>
-                    <span className="text-xs text-slate-400 max-w-sm">
-                      Use the <strong>Record Scene</strong> button or Shift+Drag on the timeline to create scenes.
+                    <span className="text-sm font-semibold text-zinc-300">No scenes created yet</span>
+                    <span className="text-xs text-zinc-500 max-w-sm">
+                      Use the <strong className="text-zinc-300">Record Scene</strong> button or Shift+Drag on the timeline to create scenes.
                     </span>
                   </div>
                 </td>
@@ -329,35 +329,35 @@ export const SceneList: React.FC<SceneListProps> = ({
                         onSwitchVideo(scene.videoId);
                       }
                     }}
-                    className={`transition-all cursor-pointer group ${
+                    className={`transition-colors cursor-pointer group ${
                       isActive
-                        ? 'bg-cyan-500/10 text-white font-semibold shadow-inner'
+                        ? 'bg-blue-500/10 text-zinc-100'
                         : isSelected
-                        ? 'bg-slate-850/60 hover:bg-slate-800/60'
-                        : 'hover:bg-slate-800/40'
+                        ? 'bg-[#1a1a20] hover:bg-[#1e1e25]'
+                        : 'hover:bg-[#1a1a1f]'
                     }`}
                   >
                     {/* Index Number */}
-                    <td className="py-3 px-3 text-center font-mono text-slate-500 font-bold">
+                    <td className="py-3 px-3 text-center font-mono text-zinc-500 font-medium">
                       {index + 1}
                     </td>
 
                     {/* Scene Thumbnail Preview (Requirement 1) */}
                     <td className="py-3 px-3">
-                      <div className="relative w-20 h-11 rounded-lg overflow-hidden bg-black border border-slate-800 flex items-center justify-center shadow-inner">
+                      <div className="relative w-20 h-11 rounded-md overflow-hidden bg-black border border-[#2a2a31] flex items-center justify-center">
                         {thumb ? (
                           <img
                             src={thumb}
                             alt={scene.name}
-                            className="w-full h-full object-cover transition-transform group-hover:scale-105"
+                            className="w-full h-full object-cover"
                           />
                         ) : (
-                          <div className="w-full h-full flex flex-col items-center justify-center bg-slate-950 text-slate-600">
-                            <Film className="w-4 h-4 text-cyan-500/50 animate-pulse" />
+                          <div className="w-full h-full flex flex-col items-center justify-center bg-[#0c0c0e] text-zinc-600">
+                            <Film className="w-4 h-4 text-zinc-600 stroke-[1.5]" />
                           </div>
                         )}
                         {isActive && (
-                          <div className="absolute top-1 right-1 w-2 h-2 rounded-full bg-cyan-400 animate-ping shadow" />
+                          <div className="absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-blue-400" />
                         )}
                       </div>
                     </td>
@@ -370,21 +370,21 @@ export const SceneList: React.FC<SceneListProps> = ({
                             e.stopPropagation();
                             setListeningSceneId(scene.id);
                           }}
-                          className={`font-mono font-extrabold text-xs px-2.5 py-1.5 rounded-xl transition-all flex items-center gap-1 border shadow-sm ${
+                          className={`font-mono font-semibold text-xs px-2.5 py-1.5 rounded-md transition-colors flex items-center gap-1.5 border ${
                             isListening
-                              ? 'bg-indigo-600 text-white animate-pulse border-indigo-400 ring-2 ring-indigo-400/50'
+                              ? 'bg-blue-600 text-white border-blue-400'
                               : isDuplicate
-                              ? 'bg-amber-500/20 text-amber-300 border-amber-500/60 hover:bg-amber-500/30'
-                              : 'bg-slate-800/90 hover:bg-slate-700 text-amber-300 border-slate-700 hover:border-slate-500'
+                              ? 'bg-amber-500/15 text-amber-300 border-amber-500/45 hover:bg-amber-500/25'
+                              : 'bg-[#1c1c21] hover:bg-[#26262d] text-zinc-100 border-[#2e2e36] hover:border-[#3e3e48]'
                           }`}
                           title="Click to assign hotkey"
                         >
-                          <Key className="w-3 h-3 text-slate-400" />
+                          <Key className={`w-3 h-3 stroke-[1.75] ${isListening ? 'text-white' : 'text-zinc-500'}`} />
                           <span className="tracking-wider uppercase">{isListening ? '...' : scene.hotkey || '-'}</span>
                         </button>
                         {isDuplicate && (
                           <span title="Duplicate hotkey collision">
-                            <AlertTriangle className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                            <AlertTriangle className="w-3.5 h-3.5 text-amber-400 shrink-0 stroke-[1.75]" />
                           </span>
                         )}
                       </div>
@@ -394,10 +394,10 @@ export const SceneList: React.FC<SceneListProps> = ({
                     {videos.length > 1 && (
                       <td className="py-3 px-3">
                         <span
-                          className={`px-2 py-0.5 rounded-lg border text-[11px] font-semibold truncate max-w-[130px] block ${
+                          className={`px-2 py-0.5 rounded-md border text-[11px] font-medium truncate max-w-[130px] block ${
                             isCurrentVideo
-                              ? 'bg-cyan-950/40 border-cyan-500/40 text-cyan-300'
-                              : 'bg-slate-950/60 border-slate-800 text-slate-400'
+                              ? 'bg-blue-500/10 border-blue-500/35 text-blue-300'
+                              : 'bg-[#0e0e11] border-[#24242a] text-zinc-400'
                           }`}
                           title={parentVideo?.name || scene.videoName || 'Video'}
                         >
@@ -414,26 +414,26 @@ export const SceneList: React.FC<SceneListProps> = ({
                           value={editName}
                           onChange={(e) => setEditName(e.target.value)}
                           onClick={(e) => e.stopPropagation()}
-                          className="w-full bg-slate-950 border border-cyan-500 rounded-xl px-2.5 py-1 text-white font-semibold text-xs focus:outline-none"
+                          className="w-full bg-[#0e0e11] border border-blue-500 rounded-md px-2.5 py-1 text-zinc-100 font-medium text-xs focus:outline-none"
                           placeholder="Scene name"
                         />
                       ) : (
                         <div className="flex items-center gap-2">
                           <span
-                            className="w-2.5 h-2.5 rounded-full shrink-0 shadow-sm"
+                            className="w-2 h-2 rounded-full shrink-0"
                             style={{ backgroundColor: scene.color }}
                           />
-                          <span className="font-bold text-slate-200 group-hover:text-white tracking-wide">
+                          <span className="font-medium text-zinc-200 group-hover:text-zinc-100 tracking-wide">
                             {scene.name}
                           </span>
                           {isActive && (
-                            <span className="px-1.5 py-0.2 rounded bg-cyan-500/20 text-cyan-300 text-[9px] font-mono font-bold border border-cyan-500/40">
+                            <span className="px-1.5 py-0.2 rounded bg-blue-500/15 text-blue-300 text-[9px] font-mono font-semibold border border-blue-500/35">
                               ACTIVE
                             </span>
                           )}
                           {parentVideo?.vrSettings?.enabled && (
                             <span
-                              className="px-1.5 py-0.2 rounded bg-cyan-950/70 text-cyan-300 text-[9px] font-mono font-bold border border-cyan-500/40"
+                              className="px-1.5 py-0.2 rounded bg-[#1c1c21] text-blue-300 text-[9px] font-mono font-semibold border border-[#2e2e36]"
                               title={
                                 scene.vrView
                                   ? `VR View Saved: Yaw ${Math.round(scene.vrView.yaw)}°, Pitch ${Math.round(scene.vrView.pitch)}°`
@@ -455,11 +455,11 @@ export const SceneList: React.FC<SceneListProps> = ({
                           value={editStart}
                           onChange={(e) => setEditStart(e.target.value)}
                           onClick={(e) => e.stopPropagation()}
-                          className="w-28 bg-slate-950 border border-cyan-500 rounded-xl px-2 py-1 text-white text-xs font-mono font-bold focus:outline-none"
+                          className="w-28 bg-[#0e0e11] border border-blue-500 rounded-md px-2 py-1 text-zinc-100 text-xs font-mono font-medium focus:outline-none"
                         />
                       ) : (
                         <div className="flex items-center gap-1.5">
-                          <span className="text-slate-300 font-semibold">{formatTimestamp(scene.startTime)}</span>
+                          <span className="text-zinc-300 font-medium">{formatTimestamp(scene.startTime)}</span>
                           {isCurrentVideo && (
                             <button
                               onClick={(e) => {
@@ -470,7 +470,7 @@ export const SceneList: React.FC<SceneListProps> = ({
                                   endTime: Math.max(scene.endTime, currentTime + 0.5),
                                 });
                               }}
-                              className="opacity-0 group-hover:opacity-100 px-1.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-cyan-400 hover:text-white text-[10px] font-bold border border-slate-700 transition-all"
+                              className="opacity-0 group-hover:opacity-100 px-1.5 py-0.5 rounded bg-[#1c1c21] hover:bg-[#26262d] text-blue-400 hover:text-zinc-100 text-[10px] font-medium border border-[#2e2e36] transition-opacity"
                               title="Set Start to current video time"
                             >
                               Set
@@ -488,11 +488,11 @@ export const SceneList: React.FC<SceneListProps> = ({
                           value={editEnd}
                           onChange={(e) => setEditEnd(e.target.value)}
                           onClick={(e) => e.stopPropagation()}
-                          className="w-28 bg-slate-950 border border-cyan-500 rounded-xl px-2 py-1 text-white text-xs font-mono font-bold focus:outline-none"
+                          className="w-28 bg-[#0e0e11] border border-blue-500 rounded-md px-2 py-1 text-zinc-100 text-xs font-mono font-medium focus:outline-none"
                         />
                       ) : (
                         <div className="flex items-center gap-1.5">
-                          <span className="text-slate-300 font-semibold">{formatTimestamp(scene.endTime)}</span>
+                          <span className="text-zinc-300 font-medium">{formatTimestamp(scene.endTime)}</span>
                           {isCurrentVideo && (
                             <button
                               onClick={(e) => {
@@ -502,7 +502,7 @@ export const SceneList: React.FC<SceneListProps> = ({
                                   endTime: Math.max(scene.startTime + 0.5, currentTime),
                                 });
                               }}
-                              className="opacity-0 group-hover:opacity-100 px-1.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-cyan-400 hover:text-white text-[10px] font-bold border border-slate-700 transition-all"
+                              className="opacity-0 group-hover:opacity-100 px-1.5 py-0.5 rounded bg-[#1c1c21] hover:bg-[#26262d] text-blue-400 hover:text-zinc-100 text-[10px] font-medium border border-[#2e2e36] transition-opacity"
                               title="Set End to current video time"
                             >
                               Set
@@ -513,7 +513,7 @@ export const SceneList: React.FC<SceneListProps> = ({
                     </td>
 
                     {/* Duration Column */}
-                    <td className="py-3 px-3 font-mono text-cyan-400/90 text-xs font-bold">
+                    <td className="py-3 px-3 font-mono text-zinc-400 text-xs font-medium">
                       {formatDuration(scene.endTime - scene.startTime)}
                     </td>
 
@@ -524,14 +524,14 @@ export const SceneList: React.FC<SceneListProps> = ({
                           e.stopPropagation();
                           onUpdateScene({ ...scene, loop: !scene.loop });
                         }}
-                        className={`px-2.5 py-1 rounded-lg font-mono text-[10px] font-extrabold transition-all border flex items-center justify-center gap-1 mx-auto ${
+                        className={`px-2.5 py-1 rounded-md font-mono text-[10px] font-semibold transition-colors border flex items-center justify-center gap-1 mx-auto ${
                           scene.loop
-                            ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40 hover:bg-emerald-500/30'
-                            : 'bg-slate-800 text-slate-400 border-slate-700 hover:bg-slate-700'
+                            ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/35 hover:bg-emerald-500/25'
+                            : 'bg-[#1c1c21] text-zinc-400 border-[#2a2a31] hover:bg-[#26262d]'
                         }`}
                         title="Toggle Scene Looping"
                       >
-                        <Repeat className="w-3 h-3" />
+                        <Repeat className="w-3 h-3 stroke-[1.75]" />
                         <span>{scene.loop ? 'ON' : 'OFF'}</span>
                       </button>
                     </td>
@@ -545,10 +545,10 @@ export const SceneList: React.FC<SceneListProps> = ({
                               e.stopPropagation();
                               saveEditing(scene);
                             }}
-                            className="p-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm"
+                            className="p-1.5 rounded-md bg-emerald-600 hover:bg-emerald-500 text-white border border-emerald-500/50"
                             title="Save Changes"
                           >
-                            <Check className="w-3.5 h-3.5" />
+                            <Check className="w-3.5 h-3.5 stroke-[2]" />
                           </button>
                         ) : (
                           <>
@@ -559,10 +559,10 @@ export const SceneList: React.FC<SceneListProps> = ({
                                 handleDownloadScene(scene);
                               }}
                               disabled={downloadingSceneId === scene.id}
-                              className={`p-1.5 rounded-lg border transition-all flex items-center gap-1 ${
+                              className={`p-1.5 rounded-md border transition-colors flex items-center gap-1 ${
                                 downloadingSceneId === scene.id
-                                  ? 'bg-cyan-500/20 text-cyan-300 border-cyan-400 animate-pulse'
-                                  : 'bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-cyan-300 border-slate-700'
+                                  ? 'bg-blue-500/15 text-blue-300 border-blue-500/45'
+                                  : 'bg-[#1c1c21] hover:bg-[#26262d] text-zinc-300 hover:text-zinc-100 border-[#2a2a31]'
                               }`}
                               title={
                                 downloadingSceneId === scene.id
@@ -572,13 +572,13 @@ export const SceneList: React.FC<SceneListProps> = ({
                             >
                               {downloadingSceneId === scene.id ? (
                                 <>
-                                  <Loader2 className="w-3.5 h-3.5 animate-spin text-cyan-400" />
-                                  <span className="text-[10px] font-mono font-bold text-cyan-300">
+                                  <Loader2 className="w-3.5 h-3.5 animate-spin text-blue-400" />
+                                  <span className="text-[10px] font-mono font-medium text-blue-300">
                                     {downloadProgress}%
                                   </span>
                                 </>
                               ) : (
-                                <Download className="w-3.5 h-3.5" />
+                                <Download className="w-3.5 h-3.5 stroke-[1.75]" />
                               )}
                             </button>
 
@@ -588,10 +588,10 @@ export const SceneList: React.FC<SceneListProps> = ({
                                 e.stopPropagation();
                                 startEditing(scene);
                               }}
-                              className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white border border-slate-700 transition-colors"
+                              className="p-1.5 rounded-md bg-[#1c1c21] hover:bg-[#26262d] text-zinc-400 hover:text-zinc-100 border border-[#2a2a31] transition-colors"
                               title="Edit Scene Details"
                             >
-                              <Edit2 className="w-3.5 h-3.5" />
+                              <Edit2 className="w-3.5 h-3.5 stroke-[1.75]" />
                             </button>
 
                             {/* Duplicate Scene */}
@@ -600,10 +600,10 @@ export const SceneList: React.FC<SceneListProps> = ({
                                 e.stopPropagation();
                                 onDuplicateScene(scene);
                               }}
-                              className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white border border-slate-700 transition-colors"
+                              className="p-1.5 rounded-md bg-[#1c1c21] hover:bg-[#26262d] text-zinc-400 hover:text-zinc-100 border border-[#2a2a31] transition-colors"
                               title="Duplicate Scene"
                             >
-                              <Copy className="w-3.5 h-3.5" />
+                              <Copy className="w-3.5 h-3.5 stroke-[1.75]" />
                             </button>
 
                             {/* Delete Scene */}
@@ -612,10 +612,10 @@ export const SceneList: React.FC<SceneListProps> = ({
                                 e.stopPropagation();
                                 onDeleteScene(scene.id);
                               }}
-                              className="p-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-600 text-rose-400 hover:text-white border border-rose-500/30 transition-colors"
+                              className="p-1.5 rounded-md bg-[#1c1c21] hover:bg-red-500/20 text-zinc-400 hover:text-red-400 border border-[#2a2a31] hover:border-red-500/35 transition-colors"
                               title="Delete Scene"
                             >
-                              <Trash2 className="w-3.5 h-3.5" />
+                              <Trash2 className="w-3.5 h-3.5 stroke-[1.75]" />
                             </button>
                           </>
                         )}

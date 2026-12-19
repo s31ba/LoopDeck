@@ -410,26 +410,26 @@ export const Timeline: React.FC<TimelineProps> = ({
       : null;
 
   return (
-    <div className="relative z-30 w-full bg-slate-900/90 border border-slate-800/80 rounded-2xl p-4 select-none flex flex-col gap-2.5 shadow-xl backdrop-blur-md">
+    <div className="relative z-30 w-full bg-[#141417] border border-[#24242a] rounded-xl p-4 select-none flex flex-col gap-2.5">
       {/* Header Info & Zoom Controls Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-slate-300 px-1">
+      <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-zinc-300 px-1">
         {/* Left Side: Title & Scene Count */}
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-2">
-            <span className="p-1.5 rounded-lg bg-cyan-500/20 text-cyan-400 border border-cyan-500/30">
-              <Activity className="w-3.5 h-3.5" />
+            <span className="p-1.5 rounded-lg bg-[#1c1c21] text-blue-400 border border-[#2a2a31]">
+              <Activity className="w-3.5 h-3.5 stroke-[1.75]" />
             </span>
-            <span className="font-extrabold text-white tracking-wide text-xs">
+            <span className="font-semibold text-zinc-100 tracking-wide text-xs">
               Interactive Timeline
             </span>
           </div>
 
-          <span className="px-2.5 py-0.5 rounded-full bg-slate-800 text-cyan-300 font-mono text-[11px] font-bold border border-slate-700">
+          <span className="px-2 py-0.5 rounded-md bg-[#1c1c21] text-zinc-300 font-mono text-[11px] font-medium border border-[#2a2a31]">
             {scenes.length} {scenes.length === 1 ? 'scene' : 'scenes'}
           </span>
 
           {Boolean(videoSrc) && hoverTime !== null && (
-            <span className="font-mono bg-cyan-950/80 text-cyan-300 px-2.5 py-0.5 rounded-lg text-xs font-bold border border-cyan-500/40 shadow-sm">
+            <span className="font-mono bg-blue-500/15 text-blue-300 px-2 py-0.5 rounded-md text-xs font-medium border border-blue-500/35">
               {formatTimestamp(hoverTime)}
             </span>
           )}
@@ -437,35 +437,35 @@ export const Timeline: React.FC<TimelineProps> = ({
 
         {/* Right Side: Timeline Zoom Controls: [-] 100% [+] [Fit] */}
         <div className="flex items-center gap-2">
-          <div className="flex items-center gap-1 bg-slate-950 border border-slate-800 rounded-xl p-1 shadow-inner">
+          <div className="flex items-center gap-1 bg-[#0e0e11] border border-[#24242a] rounded-lg p-1">
             <button
               onClick={handleZoomOut}
               disabled={zoomLevel <= 1}
-              className="flex items-center justify-center w-7 h-7 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-white disabled:opacity-30 disabled:hover:bg-transparent transition-colors text-xs font-mono font-bold"
+              className="flex items-center justify-center w-7 h-7 rounded-md hover:bg-[#1c1c21] text-zinc-400 hover:text-zinc-100 disabled:opacity-30 disabled:hover:bg-transparent transition-colors text-xs font-mono font-medium"
               title="Zoom Out Timeline (-)"
             >
-              <Minus className="w-3.5 h-3.5" />
+              <Minus className="w-3.5 h-3.5 stroke-[1.75]" />
             </button>
 
-            <span className="font-mono text-xs font-extrabold text-cyan-300 px-2 min-w-[54px] text-center select-none">
+            <span className="font-mono text-xs font-semibold text-zinc-200 px-2 min-w-[54px] text-center select-none">
               {Math.round(zoomLevel * 100)}%
             </span>
 
             <button
               onClick={handleZoomIn}
               disabled={zoomLevel >= ZOOM_PRESETS[ZOOM_PRESETS.length - 1]}
-              className="flex items-center justify-center w-7 h-7 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-white disabled:opacity-30 disabled:hover:bg-transparent transition-colors text-xs font-mono font-bold"
+              className="flex items-center justify-center w-7 h-7 rounded-md hover:bg-[#1c1c21] text-zinc-400 hover:text-zinc-100 disabled:opacity-30 disabled:hover:bg-transparent transition-colors text-xs font-mono font-medium"
               title="Zoom In Timeline (+)"
             >
-              <Plus className="w-3.5 h-3.5" />
+              <Plus className="w-3.5 h-3.5 stroke-[1.75]" />
             </button>
 
             <button
               onClick={handleFitZoom}
-              className={`px-2.5 py-1 rounded-lg text-[10px] font-bold transition-all border ${
+              className={`px-2.5 py-1 rounded-md text-[10px] font-semibold transition-colors border ${
                 zoomLevel === 1
-                  ? 'bg-cyan-500/20 text-cyan-300 border-cyan-500/40 shadow-sm'
-                  : 'bg-slate-850 hover:bg-slate-800 text-slate-300 border-slate-700'
+                  ? 'bg-blue-500/15 text-blue-300 border-blue-500/45'
+                  : 'bg-[#1c1c21] hover:bg-[#26262d] text-zinc-300 border-[#2a2a31]'
               }`}
               title="Fit Entire Video Timeline (100%)"
             >
@@ -487,9 +487,9 @@ export const Timeline: React.FC<TimelineProps> = ({
             }}
           >
             {/* Thumbnail Card */}
-            <div className="bg-slate-950/95 border-2 border-cyan-400/80 rounded-xl p-1.5 shadow-[0_16px_40px_rgba(0,0,0,0.95),0_0_26px_rgba(6,182,212,0.45)] backdrop-blur-xl flex flex-col items-center gap-1.5">
+            <div className="bg-[#121215] border border-[#2e2e36] rounded-lg p-1.5 shadow-[0_14px_36px_rgba(0,0,0,0.85)] flex flex-col items-center gap-1.5">
               {/* Canvas Preview Container */}
-              <div className="relative w-[184px] h-[103px] rounded-lg overflow-hidden bg-black flex items-center justify-center border border-slate-800 shadow-inner">
+              <div className="relative w-[184px] h-[103px] rounded-md overflow-hidden bg-black flex items-center justify-center border border-[#24242a]">
                 <canvas
                   ref={previewCanvasRef}
                   width={184}
@@ -499,17 +499,17 @@ export const Timeline: React.FC<TimelineProps> = ({
                   }`}
                 />
                 {!hasPreviewFrame && (
-                  <div className="absolute inset-0 flex flex-col items-center justify-center gap-1.5 text-slate-500 bg-slate-950">
-                    <Film className="w-5 h-5 text-cyan-400 animate-pulse" />
-                    <span className="text-[10px] font-mono text-slate-400">Loading frame...</span>
+                  <div className="absolute inset-0 flex flex-col items-center justify-center gap-1.5 text-zinc-500 bg-[#0c0c0e]">
+                    <Film className="w-5 h-5 text-zinc-500 stroke-[1.5]" />
+                    <span className="text-[10px] font-mono text-zinc-500">Loading frame...</span>
                   </div>
                 )}
 
                 {/* Optional Scene Tag Pill if hover position intersects a scene */}
                 {hoveringScene && (
                   <div
-                    className="absolute top-1.5 left-1.5 max-w-[164px] truncate px-1.5 py-0.5 rounded text-[9px] font-extrabold text-white shadow-md border border-white/30 backdrop-blur-sm"
-                    style={{ backgroundColor: `${hoveringScene.color}ee` }}
+                    className="absolute top-1.5 left-1.5 max-w-[164px] truncate px-1.5 py-0.5 rounded text-[9px] font-semibold text-white border border-white/20"
+                    style={{ backgroundColor: `${hoveringScene.color}e6` }}
                   >
                     {hoveringScene.hotkey ? `[${hoveringScene.hotkey}] ` : ''}
                     {hoveringScene.name}
@@ -518,14 +518,14 @@ export const Timeline: React.FC<TimelineProps> = ({
               </div>
 
               {/* Exact Hover Timestamp Badge */}
-              <div className="flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-slate-900 border border-cyan-500/40 font-mono text-[11px] font-extrabold text-cyan-300 shadow-sm">
+              <div className="flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#1c1c21] border border-[#2a2a31] font-mono text-[11px] font-semibold text-zinc-100">
                 <span>{formatTimestamp(hoverTime)}</span>
               </div>
             </div>
 
             {/* Downward Pointer Triangle Arrow pointing directly at cursor position */}
             <div
-              className="w-0 h-0 border-x-[7px] border-x-transparent border-t-[8px] border-t-cyan-400 -mt-px filter drop-shadow"
+              className="w-0 h-0 border-x-[6px] border-x-transparent border-t-[7px] border-t-[#2e2e36] -mt-px"
               style={{
                 transform: `translateX(${Math.max(-75, Math.min(hoverCursorX - clampedX, 75))}px)`,
               }}
@@ -550,7 +550,7 @@ export const Timeline: React.FC<TimelineProps> = ({
         <div
           ref={scrollWrapperRef}
           onWheel={handleWheel}
-          className="relative w-full rounded-xl bg-slate-950 border border-slate-800/90 overflow-x-auto overflow-y-hidden cursor-crosshair transition-all"
+          className="relative w-full rounded-lg bg-[#0e0e11] border border-[#24242a] overflow-x-auto overflow-y-hidden cursor-crosshair"
           style={{ height: `${tracksTotalHeight + 28}px` }}
           onMouseMove={(e) => {
             if (!videoSrc || duration <= 0) return;
@@ -580,14 +580,14 @@ export const Timeline: React.FC<TimelineProps> = ({
         {/* Dynamic Zoomed Track Area */}
         <div
           ref={trackContentRef}
-          className="relative h-full transition-all"
+          className="relative h-full"
           style={{
             width: zoomLevel === 1 ? '100%' : `${zoomLevel * 100}%`,
             minWidth: '100%',
           }}
         >
           {/* Top Time Ruler */}
-          <div className="absolute top-0 left-0 right-0 h-7 bg-slate-900/95 border-b border-slate-800 z-10 flex items-center pointer-events-none">
+          <div className="absolute top-0 left-0 right-0 h-7 bg-[#1a1a1f] border-b border-[#24242a] z-10 flex items-center pointer-events-none">
             {ticks.map((tick) => {
               const leftPct = (tick / effectiveDuration) * 100;
               return (
@@ -596,8 +596,8 @@ export const Timeline: React.FC<TimelineProps> = ({
                   className="absolute top-0 bottom-0 flex flex-col justify-end"
                   style={{ left: `${leftPct}%` }}
                 >
-                  <div className="w-px h-3 bg-slate-600 mb-0.5"></div>
-                  <span className="text-[10px] font-mono font-bold text-slate-400 leading-none pl-1 -translate-y-1">
+                  <div className="w-px h-2.5 bg-[#3c3c46] mb-0.5"></div>
+                  <span className="text-[10px] font-mono font-medium text-zinc-400 leading-none pl-1 -translate-y-1">
                     {formatTimestamp(tick, visibleSecs < 10).substring(3)}
                   </span>
                 </div>
@@ -611,7 +611,7 @@ export const Timeline: React.FC<TimelineProps> = ({
             {lanes.map((_, laneIdx) => (
               <div
                 key={laneIdx}
-                className="absolute left-0 right-0 border-b border-slate-800/50"
+                className="absolute left-0 right-0 border-b border-[#1c1c21]"
                 style={{
                   top: `${laneIdx * trackHeight}px`,
                   height: `${trackHeight}px`,
@@ -631,23 +631,21 @@ export const Timeline: React.FC<TimelineProps> = ({
                 return (
                   <div
                     key={scene.id}
-                    className={`absolute rounded-lg cursor-pointer transition-all group flex items-center px-2 overflow-hidden select-none border ${
+                    className={`absolute rounded-md cursor-pointer transition-[border-color,box-shadow] group flex items-center px-2 overflow-hidden select-none border ${
                       isActive
-                        ? 'ring-2 ring-white ring-offset-2 ring-offset-slate-950 z-30 scale-[1.01]'
+                        ? 'ring-1 ring-white/90 ring-offset-1 ring-offset-[#0e0e11] z-30'
                         : isSelected
-                        ? 'border-white z-20 shadow-md'
-                        : 'border-white/30 hover:border-white/70 z-10'
+                        ? 'border-white/90 z-20'
+                        : 'border-white/20 hover:border-white/55 z-10'
                     }`}
                     style={{
                       left: `${startPct}%`,
                       width: `${widthPct}%`,
                       top: `${laneIdx * trackHeight + 5}px`,
                       height: `${trackHeight - 10}px`,
-                      backgroundColor: `${scene.color}35`,
-                      borderColor: isActive ? '#ffffff' : scene.color,
-                      boxShadow: isActive
-                        ? `0 0 16px ${scene.color}cc, 0 0 28px ${scene.color}40, inset 0 0 12px ${scene.color}55`
-                        : undefined,
+                      backgroundColor: `${scene.color}2b`,
+                      borderColor: isActive ? '#ffffff' : `${scene.color}cc`,
+                      boxShadow: isActive ? `0 0 0 1px ${scene.color}40` : undefined,
                     }}
                     onClick={(e) => {
                       e.stopPropagation();
@@ -662,10 +660,9 @@ export const Timeline: React.FC<TimelineProps> = ({
                     {/* Subtle ambient breathing glow aura when actively looping */}
                     {isActive && (
                       <div
-                        className="absolute inset-0 rounded-lg pointer-events-none animate-loop-glow z-0"
+                        className="absolute inset-0 rounded-md pointer-events-none animate-loop-glow z-0"
                         style={{
-                          backgroundColor: `${scene.color}30`,
-                          boxShadow: `inset 0 0 16px ${scene.color}`,
+                          backgroundColor: `${scene.color}24`,
                         }}
                       />
                     )}
@@ -676,20 +673,19 @@ export const Timeline: React.FC<TimelineProps> = ({
                         className="absolute left-0 top-0 bottom-0 pointer-events-none transition-[width] duration-75 ease-linear z-0"
                         style={{
                           width: `${Math.min(100, Math.max(0, ((currentTime - scene.startTime) / (scene.endTime - scene.startTime)) * 100))}%`,
-                          backgroundColor: `${scene.color}40`,
-                          borderRight: `2px solid #ffffff`,
-                          boxShadow: `0 0 10px #ffffff, 0 0 18px ${scene.color}`,
+                          backgroundColor: `${scene.color}38`,
+                          borderRight: `2px solid rgba(255,255,255,0.9)`,
                         }}
                       />
                     )}
 
                     {/* Shimmer light sweep beam across the looping bar */}
                     {isActive && (
-                      <div className="absolute inset-0 pointer-events-none overflow-hidden rounded-lg z-0 opacity-60">
+                      <div className="absolute inset-0 pointer-events-none overflow-hidden rounded-md z-0 opacity-35">
                         <div
                           className="w-1/3 h-full animate-scan-beam"
                           style={{
-                            background: `linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent)`,
+                            background: `linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent)`,
                           }}
                         />
                       </div>
@@ -697,55 +693,55 @@ export const Timeline: React.FC<TimelineProps> = ({
 
                     {/* Drag Handle: Start */}
                     <div
-                      className="absolute left-0 top-0 bottom-0 w-2.5 cursor-ew-resize hover:bg-white/50 group-hover:bg-white/30 z-20 flex items-center justify-center transition-colors"
+                      className="absolute left-0 top-0 bottom-0 w-2 cursor-ew-resize hover:bg-white/35 group-hover:bg-white/20 z-20 flex items-center justify-center transition-colors"
                       title="Drag to adjust Start Time"
                       onMouseDown={(e) => {
                         e.stopPropagation();
                         setDraggingHandle({ sceneId: scene.id, type: 'start' });
                       }}
                     >
-                      <div className="w-1 h-3.5 bg-white/90 rounded-full shadow" />
+                      <div className="w-0.5 h-3.5 bg-white/85 rounded-full" />
                     </div>
 
                     {/* Scene Content */}
-                    <div className="flex items-center gap-2 min-w-0 text-white pl-1 pointer-events-none z-10">
+                    <div className="flex items-center gap-2 min-w-0 text-zinc-100 pl-1 pointer-events-none z-10">
                       {isActive && (
                         <span className="relative flex h-2 w-2 shrink-0">
                           <span
-                            className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-80"
+                            className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75"
                             style={{ backgroundColor: scene.color }}
                           />
                           <span
-                            className="relative inline-flex rounded-full h-2 w-2 shadow-sm"
-                            style={{ backgroundColor: '#ffffff', boxShadow: `0 0 6px #ffffff` }}
+                            className="relative inline-flex rounded-full h-2 w-2"
+                            style={{ backgroundColor: '#ffffff' }}
                           />
                         </span>
                       )}
 
                       <span
-                        className="font-mono font-extrabold text-[11px] px-1.5 py-0.5 rounded shadow text-slate-950 border border-white/40 shrink-0"
+                        className="font-mono font-bold text-[10px] px-1.5 py-0.5 rounded text-zinc-950 shrink-0"
                         style={{ backgroundColor: scene.color }}
                       >
                         {scene.hotkey}
                       </span>
-                      <span className="text-xs font-bold truncate text-white drop-shadow">
+                      <span className="text-xs font-medium truncate text-zinc-100">
                         {scene.name}
                       </span>
-                      <span className="text-[10px] text-slate-300 font-mono hidden md:inline shrink-0 opacity-90">
+                      <span className="text-[10px] text-zinc-300/80 font-mono hidden md:inline shrink-0">
                         ({formatDuration(scene.endTime - scene.startTime)})
                       </span>
                     </div>
 
                     {/* Drag Handle: End */}
                     <div
-                      className="absolute right-0 top-0 bottom-0 w-2.5 cursor-ew-resize hover:bg-white/50 group-hover:bg-white/30 z-20 flex items-center justify-center transition-colors"
+                      className="absolute right-0 top-0 bottom-0 w-2 cursor-ew-resize hover:bg-white/35 group-hover:bg-white/20 z-20 flex items-center justify-center transition-colors"
                       title="Drag to adjust End Time"
                       onMouseDown={(e) => {
                         e.stopPropagation();
                         setDraggingHandle({ sceneId: scene.id, type: 'end' });
                       }}
                     >
-                      <div className="w-1 h-3.5 bg-white/90 rounded-full shadow" />
+                      <div className="w-0.5 h-3.5 bg-white/85 rounded-full" />
                     </div>
                   </div>
                 );
@@ -755,14 +751,14 @@ export const Timeline: React.FC<TimelineProps> = ({
             {/* LIVE RECORDING Range Highlight Block */}
             {isRecording && recordingStartTime !== null && (
               <div
-                className="absolute top-1 bottom-1 bg-rose-500/35 border-2 border-rose-500 border-dashed rounded-lg z-30 pointer-events-none flex items-center justify-center shadow-lg shadow-rose-500/20"
+                className="absolute top-1 bottom-1 bg-red-500/20 border border-red-500 border-dashed rounded-md z-30 pointer-events-none flex items-center justify-center"
                 style={{
                   left: `${(Math.min(recordingStartTime, currentTime) / effectiveDuration) * 100}%`,
                   width: `${Math.max(0.5, (Math.abs(currentTime - recordingStartTime) / effectiveDuration) * 100)}%`,
                 }}
               >
-                <span className="text-[11px] font-extrabold text-white bg-rose-950/95 px-2.5 py-0.5 rounded shadow-lg border border-rose-500/80 flex items-center gap-1.5 whitespace-nowrap">
-                  <span className="w-2 h-2 rounded-full bg-rose-500 animate-ping" />
+                <span className="text-[11px] font-semibold text-white bg-red-950/95 px-2 py-0.5 rounded-md border border-red-500/60 flex items-center gap-1.5 whitespace-nowrap">
+                  <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-ping" />
                   REC ({formatDuration(Math.abs(currentTime - recordingStartTime))})
                 </span>
               </div>
@@ -771,13 +767,13 @@ export const Timeline: React.FC<TimelineProps> = ({
             {/* Interactive Range Selection Box (Shift+Drag) */}
             {selectionRange && (
               <div
-                className="absolute top-0 bottom-0 bg-cyan-500/30 border-2 border-cyan-400 border-dashed rounded-lg z-30 pointer-events-none flex items-center justify-center"
+                className="absolute top-0 bottom-0 bg-blue-500/20 border border-blue-400 border-dashed rounded-md z-30 pointer-events-none flex items-center justify-center"
                 style={{
                   left: `${(Math.min(selectionRange.start, selectionRange.end) / effectiveDuration) * 100}%`,
                   width: `${(Math.abs(selectionRange.end - selectionRange.start) / effectiveDuration) * 100}%`,
                 }}
               >
-                <span className="text-xs font-extrabold text-white bg-cyan-950/90 px-3 py-1 rounded-md shadow-lg border border-cyan-400/60">
+                <span className="text-xs font-semibold text-blue-100 bg-[#121215]/95 px-2.5 py-1 rounded-md border border-blue-500/50">
                   + New Scene ({formatDuration(Math.abs(selectionRange.end - selectionRange.start))})
                 </span>
               </div>
@@ -786,20 +782,20 @@ export const Timeline: React.FC<TimelineProps> = ({
 
           {/* Current Time Playhead Needle */}
           <div
-            className="absolute top-0 bottom-0 w-0.5 bg-rose-500 z-40 pointer-events-none"
+            className="absolute top-0 bottom-0 w-0.5 bg-red-500 z-40 pointer-events-none"
             style={{
               left: `${playheadPercent}%`,
-              boxShadow: '0 0 10px rgba(244, 63, 94, 1)',
+              boxShadow: '0 0 6px rgba(239, 68, 68, 0.55)',
             }}
           >
             {/* Diamond Playhead Head */}
-            <div className="absolute -top-0 -left-2 w-4 h-4 bg-rose-500 rounded-sm rotate-45 shadow-lg border border-white" />
+            <div className="absolute top-0 -left-1.5 w-3 h-3 bg-red-500 rounded-[2px] rotate-45 border border-white/90" />
           </div>
 
           {/* Hover Guideline */}
           {hoverTime !== null && !isScrubbing && (
             <div
-              className="absolute top-0 bottom-0 w-px bg-cyan-400/70 z-20 pointer-events-none"
+              className="absolute top-0 bottom-0 w-px bg-blue-400/55 z-20 pointer-events-none"
               style={{ left: `${(hoverTime / effectiveDuration) * 100}%` }}
             />
           )}
@@ -808,12 +804,12 @@ export const Timeline: React.FC<TimelineProps> = ({
     </div>
 
       {/* Bottom Timeline Action Bar (Record Scene Mode + Add Scene from Playhead) */}
-      <div className="flex flex-wrap items-center justify-between text-xs px-1 text-slate-300 pt-0.5 gap-2">
+      <div className="flex flex-wrap items-center justify-between text-xs px-1 text-zinc-400 pt-0.5 gap-2">
         <div className="font-mono text-xs flex items-center gap-1.5">
-          <span className="text-slate-400">Playhead:</span>
-          <strong className="text-cyan-400 font-bold">{formatTimestamp(currentTime)}</strong>
-          <span className="text-slate-600">/</span>
-          <span className="text-slate-400">{formatTimestamp(duration)}</span>
+          <span className="text-zinc-500">Playhead:</span>
+          <strong className="text-zinc-100 font-semibold">{formatTimestamp(currentTime)}</strong>
+          <span className="text-zinc-700">/</span>
+          <span className="text-zinc-500">{formatTimestamp(duration)}</span>
         </div>
 
         <div className="flex items-center gap-2">
@@ -821,10 +817,10 @@ export const Timeline: React.FC<TimelineProps> = ({
           {onToggleRecord && (
             <button
               onClick={onToggleRecord}
-              className={`flex items-center gap-2 px-3.5 py-1.5 rounded-xl font-bold text-xs shadow-md transition-all hover:scale-102 active:scale-98 ${
+              className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg font-semibold text-xs transition-colors border ${
                 isRecording
-                  ? 'bg-gradient-to-r from-rose-600 to-red-600 hover:from-rose-500 hover:to-red-500 text-white shadow-rose-600/30 animate-pulse border border-rose-400'
-                  : 'bg-slate-800/90 hover:bg-rose-500/20 text-rose-300 hover:text-white border border-slate-700/80 hover:border-rose-500/50'
+                  ? 'bg-red-600 hover:bg-red-500 text-white border-red-400/70'
+                  : 'bg-[#1c1c21] hover:bg-red-500/15 text-zinc-200 hover:text-red-200 border-[#2a2a31] hover:border-red-500/45'
               }`}
               title={
                 isRecording
@@ -844,7 +840,7 @@ export const Timeline: React.FC<TimelineProps> = ({
                 </>
               ) : (
                 <>
-                  <Circle className="w-3.5 h-3.5 fill-rose-500 text-rose-500 animate-pulse" />
+                  <Circle className="w-3 h-3 fill-red-500 text-red-500" />
                   <span>Record Scene</span>
                 </>
               )}

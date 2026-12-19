@@ -298,22 +298,22 @@ export const LinkVideoModal: React.FC<LinkVideoModalProps> = ({
       {/* Blurred Backdrop */}
       <div
         onClick={isLoading ? undefined : onClose}
-        className="fixed inset-0 bg-black/80 backdrop-blur-md cursor-pointer transition-opacity"
+        className="fixed inset-0 bg-black/75 backdrop-blur-sm cursor-pointer transition-opacity"
       />
 
       {/* Modal Dialog Box */}
-      <div className="relative w-full max-w-lg bg-slate-900/95 border border-slate-800 rounded-3xl shadow-2xl overflow-hidden flex flex-col z-10 backdrop-blur-xl">
+      <div className="relative w-full max-w-lg bg-[#141417] border border-[#2a2a31] rounded-xl shadow-2xl overflow-hidden flex flex-col z-10">
         {/* Top Header */}
-        <div className="px-6 py-4 border-b border-slate-800/80 flex items-center justify-between bg-slate-900/90">
+        <div className="px-6 py-4 border-b border-[#24242a] flex items-center justify-between bg-[#121215]">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-cyan-500 to-indigo-600 flex items-center justify-center text-slate-950 shadow-md shadow-cyan-500/20">
-              <Link2 className="w-5 h-5 stroke-[2.5]" />
+            <div className="w-9 h-9 rounded-lg bg-[#1c1c21] border border-[#2a2a31] flex items-center justify-center text-blue-400">
+              <Link2 className="w-4 h-4 stroke-[2]" />
             </div>
             <div>
-              <h3 className="text-sm font-black text-white uppercase tracking-wider">
-                Link Video <span className="text-cyan-400">URL</span>
+              <h3 className="text-sm font-semibold text-zinc-100 uppercase tracking-wider">
+                Link Video <span className="text-blue-400">URL</span>
               </h3>
-              <p className="text-[11px] text-slate-400">
+              <p className="text-[11px] text-zinc-500">
                 Load remote video via direct playback or server proxy
               </p>
             </div>
@@ -322,10 +322,10 @@ export const LinkVideoModal: React.FC<LinkVideoModalProps> = ({
           <button
             onClick={onClose}
             disabled={isLoading}
-            className="p-1.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-400 hover:text-white border border-slate-700/80 transition-colors disabled:opacity-50"
+            className="p-1.5 rounded-lg bg-[#1c1c21] hover:bg-[#26262d] text-zinc-400 hover:text-zinc-100 border border-[#2a2a31] transition-colors disabled:opacity-50"
             title="Close (Esc)"
           >
-            <X className="w-4 h-4" />
+            <X className="w-4 h-4 stroke-[1.75]" />
           </button>
         </div>
 
@@ -338,8 +338,8 @@ export const LinkVideoModal: React.FC<LinkVideoModalProps> = ({
             }}
             className="flex flex-col gap-3"
           >
-            <label className="text-xs font-bold text-slate-300 flex items-center gap-1.5">
-              <Globe className="w-3.5 h-3.5 text-cyan-400" />
+            <label className="text-xs font-medium text-zinc-300 flex items-center gap-1.5">
+              <Globe className="w-3.5 h-3.5 text-zinc-400 stroke-[1.75]" />
               <span>Video Web Address</span>
             </label>
 
@@ -354,28 +354,28 @@ export const LinkVideoModal: React.FC<LinkVideoModalProps> = ({
                 }}
                 disabled={isLoading}
                 placeholder="https://example.com/video.mp4 or streaming URL..."
-                className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400/50 transition-all font-mono disabled:opacity-60"
+                className="w-full bg-[#0e0e11] border border-[#2a2a31] rounded-lg px-4 py-3 text-xs sm:text-sm text-zinc-100 placeholder-zinc-600 focus:outline-none focus:border-blue-500 transition-colors font-mono disabled:opacity-60"
               />
               {url && !isLoading && (
                 <button
                   type="button"
                   onClick={() => setUrl('')}
-                  className="absolute right-3 p-1 rounded-lg text-slate-500 hover:text-slate-300 transition-colors"
+                  className="absolute right-3 p-1 rounded-md text-zinc-500 hover:text-zinc-300 transition-colors"
                   title="Clear URL"
                 >
-                  <X className="w-3.5 h-3.5" />
+                  <X className="w-3.5 h-3.5 stroke-[1.75]" />
                 </button>
               )}
             </div>
 
-            <p className="text-[11px] text-slate-400 leading-relaxed">
+            <p className="text-[11px] text-zinc-500 leading-relaxed">
               Accepts direct video links (MP4, WebM, OGG). Direct video files play natively in the browser on any host (including GitHub Pages). Webpage URLs (like YouTube watch pages) require the fullstack backend transcoding server.
             </p>
           </form>
 
           {/* Stepper Progress Indicator (when loading or completed) */}
           {(isLoading || step === 'ready') && (
-            <div className="mt-1 p-3.5 rounded-2xl bg-slate-950/80 border border-slate-800/80 flex flex-col gap-2.5 animate-in fade-in">
+            <div className="mt-1 p-3.5 rounded-lg bg-[#0e0e11] border border-[#24242a] flex flex-col gap-2.5 animate-in fade-in">
               <div className="grid grid-cols-4 gap-1.5 text-center">
                 {stepsList.map((s, idx) => {
                   const isCurrent = activeIndex === idx;
@@ -383,21 +383,21 @@ export const LinkVideoModal: React.FC<LinkVideoModalProps> = ({
                   return (
                     <div
                       key={s.key}
-                      className={`flex flex-col items-center gap-1 p-1.5 rounded-xl border text-[10px] font-bold transition-all ${
+                      className={`flex flex-col items-center gap-1 p-1.5 rounded-md border text-[10px] font-medium transition-colors ${
                         isCurrent
-                          ? 'border-cyan-400 bg-cyan-950/50 text-cyan-300 shadow-sm shadow-cyan-500/20'
+                          ? 'border-blue-500/60 bg-blue-500/15 text-blue-300'
                           : isDone
-                          ? 'border-emerald-500/40 bg-emerald-950/30 text-emerald-400'
-                          : 'border-slate-800/80 bg-slate-900/40 text-slate-500'
+                          ? 'border-emerald-500/35 bg-emerald-500/10 text-emerald-400'
+                          : 'border-[#24242a] bg-[#141417] text-zinc-500'
                       }`}
                     >
                       <div className="flex items-center justify-center">
                         {isDone ? (
-                          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+                          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 stroke-[1.75]" />
                         ) : isCurrent ? (
-                          <Loader2 className="w-3.5 h-3.5 animate-spin text-cyan-400" />
+                          <Loader2 className="w-3.5 h-3.5 animate-spin text-blue-400" />
                         ) : (
-                          <div className="w-3 h-3 rounded-full border border-slate-600" />
+                          <div className="w-3 h-3 rounded-full border border-zinc-600" />
                         )}
                       </div>
                       <span className="truncate max-w-full">{s.label}</span>
@@ -407,7 +407,7 @@ export const LinkVideoModal: React.FC<LinkVideoModalProps> = ({
               </div>
 
               {detailMessage && (
-                <p className="text-[11px] text-center font-medium text-slate-300 animate-pulse">
+                <p className="text-[11px] text-center font-medium text-zinc-400">
                   {detailMessage}
                 </p>
               )}
@@ -416,21 +416,21 @@ export const LinkVideoModal: React.FC<LinkVideoModalProps> = ({
 
           {/* Error Message & Retry Box */}
           {step === 'error' && (
-            <div className="p-3.5 rounded-2xl bg-rose-950/30 border border-rose-500/40 text-rose-200 flex flex-col gap-2.5 animate-in shake duration-200">
+            <div className="p-3.5 rounded-lg bg-red-500/10 border border-red-500/30 text-red-200 flex flex-col gap-2.5 animate-in shake duration-200">
               <div className="flex items-start gap-2.5">
-                <AlertCircle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
-                <div className="text-xs font-semibold leading-relaxed">
+                <AlertCircle className="w-4 h-4 text-red-400 shrink-0 mt-0.5 stroke-[1.75]" />
+                <div className="text-xs font-medium leading-relaxed">
                   {errorMessage || 'Failed to load video from URL.'}
                 </div>
               </div>
 
-              <div className="flex items-center justify-end gap-2 pt-1 border-t border-rose-500/20">
+              <div className="flex items-center justify-end gap-2 pt-2 border-t border-red-500/20">
                 <button
                   type="button"
                   onClick={handleLoadVideo}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 hover:text-white border border-rose-500/50 text-xs font-bold transition-all"
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-red-500/15 hover:bg-red-500/25 text-red-300 hover:text-red-100 border border-red-500/35 text-xs font-medium transition-colors"
                 >
-                  <RotateCcw className="w-3 h-3" />
+                  <RotateCcw className="w-3 h-3 stroke-[1.75]" />
                   <span>Retry</span>
                 </button>
               </div>
@@ -439,12 +439,12 @@ export const LinkVideoModal: React.FC<LinkVideoModalProps> = ({
         </div>
 
         {/* Footer Actions */}
-        <div className="px-6 py-4 bg-slate-950/80 border-t border-slate-800/80 flex items-center justify-end gap-2.5">
+        <div className="px-6 py-4 bg-[#121215] border-t border-[#24242a] flex items-center justify-end gap-2.5">
           <button
             type="button"
             onClick={onClose}
             disabled={isLoading}
-            className="px-4 py-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white text-xs font-bold border border-slate-700/80 transition-colors disabled:opacity-50"
+            className="px-4 py-2 rounded-lg bg-[#1c1c21] hover:bg-[#26262d] text-zinc-300 hover:text-zinc-100 text-xs font-medium border border-[#2a2a31] transition-colors disabled:opacity-50"
           >
             Cancel
           </button>
@@ -453,7 +453,7 @@ export const LinkVideoModal: React.FC<LinkVideoModalProps> = ({
             type="button"
             onClick={handleLoadVideo}
             disabled={isLoading || !url.trim()}
-            className="flex items-center gap-2 px-5 py-2 rounded-xl bg-gradient-to-r from-cyan-500 via-sky-500 to-indigo-600 hover:from-cyan-400 hover:via-sky-400 hover:to-indigo-500 text-white font-extrabold text-xs shadow-lg shadow-cyan-500/25 transition-all hover:scale-102 active:scale-98 disabled:opacity-50 disabled:pointer-events-none"
+            className="flex items-center gap-2 px-5 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs border border-blue-500/50 transition-colors disabled:opacity-50 disabled:pointer-events-none"
           >
             {isLoading ? (
               <>

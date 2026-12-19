@@ -1,4 +1,4 @@
-import React, { useRef, useState, useEffect } from 'react';
+import React, { useRef, useState, useEffect, useCallback } from 'react';
 import { MultiBoxAssignment, DragItemPayload } from '../../types/multibox';
 import { formatTimestamp } from '../../utils/time';
 import { VRCanvas } from '../VRPlayer/VRCanvas';
@@ -13,7 +13,9 @@ import {
   Plus,
   Layers,
   Sparkles,
+  RotateCw,
 } from 'lucide-react';
+import { useVideoRotation } from '../../hooks/useVideoRotation';
 
 interface MultiBoxVideoSlotProps {
   slotIndex: number;
@@ -36,7 +38,17 @@ export const MultiBoxVideoSlot: React.FC<MultiBoxVideoSlotProps> = ({
   forceHideControls = false,
   isFullscreen = false,
 }) => {
+  const slotRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const getSlotVideoElement = useCallback(() => videoRef.current, []);
+  const {
+    rotation,
+    rotateClockwise,
+    refreshRotationScale,
+    rotationWrapperStyle,
+  } = useVideoRotation(slotRef, isFullscreen, {
+    getVideoElement: getSlotVideoElement,
+  });
   const [isPlaying, setIsPlaying] = useState<boolean>(true);
   const [currentTime, setCurrentTime] = useState<number>(0);
   const [duration, setDuration] = useState<number>(0);
@@ -115,6 +127,7 @@ export const MultiBoxVideoSlot: React.FC<MultiBoxVideoSlotProps> = ({
     if (!v) return;
     setDuration(v.duration || 0);
     v.currentTime = startTime;
+    refreshRotationScale();
   };
 
   const togglePlay = () => {
@@ -202,51 +215,58 @@ export const MultiBoxVideoSlot: React.FC<MultiBoxVideoSlotProps> = ({
 
   return (
     <div
+      ref={slotRef}
       onDragOver={handleDragOver}
       onDragLeave={handleDragLeave}
       onDrop={handleDrop}
       onMouseEnter={() => setShowControls(true)}
       onMouseLeave={() => setShowControls(false)}
-      className={`relative w-full h-full rounded-2xl overflow-hidden flex flex-col items-center justify-center transition-all border ${
+      className={`relative w-full h-full rounded-xl overflow-hidden flex flex-col items-center justify-center border ${
+        isFullscreen ? '' : 'transition-[border-color,box-shadow]'
+      } ${
         isDragOver
-          ? 'border-cyan-400 bg-cyan-950/40 shadow-2xl shadow-cyan-500/30 scale-[1.01]'
+          ? 'border-blue-500 bg-blue-500/10'
           : assignment
-          ? 'border-slate-800 bg-black shadow-xl'
-          : 'border-dashed border-slate-800/90 bg-slate-950/70 hover:border-slate-700/90 hover:bg-slate-900/60'
+          ? 'border-[#24242a] bg-black'
+          : 'border-dashed border-[#2a2a31] bg-[#0e0e11] hover:border-[#3c3c46] hover:bg-[#141417]'
       } ${className}`}
     >
       {assignment && video ? (
         <>
-          {/* Active Box Video Player */}
-          <video
-            ref={videoRef}
-            src={video.src}
-            playsInline
-            controls={false}
-            onTimeUpdate={handleTimeUpdate}
-            onLoadedMetadata={handleLoadedMetadata}
-            onClick={togglePlay}
-            className={`w-full h-full object-contain bg-black cursor-pointer transition-opacity ${
-              video.vrSettings?.enabled ? 'opacity-0 pointer-events-none' : 'opacity-100'
-            }`}
-          />
+          {/* Single GPU-composited rotation wrapper so <video> and VR canvas
+              keep fixed layout dimensions across all rotation angles */}
+          <div style={rotationWrapperStyle} className="absolute inset-0 w-full h-full z-0">
+            {/* Active Box Video Player */}
+            <video
+              ref={videoRef}
+              src={video.src}
+              playsInline
+              controls={false}
+              onTimeUpdate={handleTimeUpdate}
+              onLoadedMetadata={handleLoadedMetadata}
+              onClick={togglePlay}
+              className={`absolute inset-0 w-full h-full object-contain bg-black cursor-pointer transition-opacity ${
+                video.vrSettings?.enabled ? 'opacity-0 pointer-events-none' : 'opacity-100'
+              }`}
+            />
 
-          {/* Spherical VR Canvas in MultiBox Slot */}
-          {video.vrSettings?.enabled && (
-            <div className="absolute inset-0 z-10">
-              <VRCanvas
-                videoElement={videoRef.current}
-                vrSettings={video.vrSettings}
-                initialYaw={assignment?.scene?.vrView?.yaw}
-                initialPitch={assignment?.scene?.vrView?.pitch}
-                initialFov={assignment?.scene?.vrView?.fov}
-              />
-            </div>
-          )}
+            {/* Spherical VR Canvas in MultiBox Slot */}
+            {video.vrSettings?.enabled && (
+              <div className="absolute inset-0 z-10">
+                <VRCanvas
+                  videoElement={videoRef.current}
+                  vrSettings={video.vrSettings}
+                  initialYaw={assignment?.scene?.vrView?.yaw}
+                  initialPitch={assignment?.scene?.vrView?.pitch}
+                  initialFov={assignment?.scene?.vrView?.fov}
+                />
+              </div>
+            )}
+          </div>
 
           {/* Top Bar (Overlay) */}
           <div
-            className={`absolute top-0 inset-x-0 p-3 bg-gradient-to-b from-black/85 via-black/40 to-transparent flex items-center justify-between transition-opacity duration-300 z-20 ${
+            className={`absolute top-0 inset-x-0 p-3 bg-gradient-to-b from-black/80 via-black/35 to-transparent flex items-center justify-between transition-opacity duration-300 z-20 ${
               !forceHideControls && (showControls || !isPlaying)
                 ? 'opacity-100 pointer-events-auto'
                 : 'opacity-0 pointer-events-none'
@@ -255,33 +275,33 @@ export const MultiBoxVideoSlot: React.FC<MultiBoxVideoSlotProps> = ({
             {/* Source & Scene Tag */}
             <div className="flex items-center gap-2 max-w-[80%]">
               <span
-                className="w-2.5 h-2.5 rounded-full shrink-0 shadow-sm"
-                style={{ backgroundColor: accentColor, boxShadow: `0 0 8px ${accentColor}80` }}
+                className="w-2 h-2 rounded-full shrink-0"
+                style={{ backgroundColor: accentColor }}
               />
               <div className="flex flex-col truncate">
-                <span className="text-xs font-bold text-white truncate drop-shadow flex items-center gap-1.5">
+                <span className="text-xs font-semibold text-zinc-100 truncate flex items-center gap-1.5">
                   <span>{isScene && scene ? scene.name : video.name}</span>
                   {video.vrSettings?.enabled && (
-                    <span className="px-1.5 py-0.2 rounded text-[8px] font-mono font-black uppercase bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">
+                    <span className="px-1.5 py-0.2 rounded text-[8px] font-mono font-semibold uppercase bg-[#121216]/95 text-blue-300 border border-blue-500/40">
                       VR {video.vrSettings.projection}°
                     </span>
                   )}
                 </span>
-                <span className="text-[10px] font-mono text-slate-300 truncate drop-shadow flex items-center gap-1.5">
-                  <span className="text-slate-400">{video.name}</span>
+                <span className="text-[10px] font-mono text-zinc-300 truncate flex items-center gap-1.5">
+                  <span className="text-zinc-400">{video.name}</span>
                   {isScene && scene ? (
                     <span
-                      className="px-1.5 py-0.2 rounded text-[9px] font-extrabold border"
+                      className="px-1.5 py-0.2 rounded text-[9px] font-semibold border"
                       style={{
-                        backgroundColor: `${accentColor}20`,
+                        backgroundColor: 'rgba(12, 12, 14, 0.85)',
                         color: accentColor,
-                        borderColor: `${accentColor}50`,
+                        borderColor: `${accentColor}55`,
                       }}
                     >
                       LOOP [{formatTimestamp(scene.startTime)} - {formatTimestamp(scene.endTime)}]
                     </span>
                   ) : (
-                    <span className="px-1.5 py-0.2 rounded text-[9px] font-extrabold bg-indigo-500/20 text-indigo-300 border border-indigo-500/40">
+                    <span className="px-1.5 py-0.2 rounded text-[9px] font-semibold bg-[#121216]/85 text-blue-300 border border-blue-500/40">
                       WHOLE VIDEO
                     </span>
                   )}
@@ -292,10 +312,10 @@ export const MultiBoxVideoSlot: React.FC<MultiBoxVideoSlotProps> = ({
             {/* Remove from Slot "X" Button */}
             <button
               onClick={() => onRemove(slotIndex)}
-              className="p-1.5 rounded-lg bg-black/60 hover:bg-rose-500/20 text-slate-300 hover:text-rose-300 border border-white/10 hover:border-rose-500/40 transition-all shadow-md shrink-0"
+              className="p-1.5 rounded-md bg-[#121216]/85 hover:bg-red-500/20 text-zinc-300 hover:text-red-300 border border-[#2e2e36] hover:border-red-500/40 transition-colors shrink-0"
               title={`Remove content from Box ${slotIndex + 1}`}
             >
-              <X className="w-3.5 h-3.5" />
+              <X className="w-3.5 h-3.5 stroke-[1.75]" />
             </button>
           </div>
 
@@ -303,16 +323,16 @@ export const MultiBoxVideoSlot: React.FC<MultiBoxVideoSlotProps> = ({
           {!isPlaying && !forceHideControls && (
             <button
               onClick={togglePlay}
-              className="absolute inset-0 m-auto w-14 h-14 rounded-full bg-cyan-500/90 text-slate-950 flex items-center justify-center shadow-2xl shadow-cyan-500/50 hover:scale-110 active:scale-95 transition-all z-20"
+              className="absolute inset-0 m-auto w-14 h-14 rounded-full bg-[#141418]/92 border border-white/15 hover:bg-[#1e1e24] text-white flex items-center justify-center hover:scale-105 active:scale-95 transition-transform z-20"
               title="Play Box"
             >
-              <Play className="w-6 h-6 fill-slate-950 ml-1" />
+              <Play className="w-6 h-6 fill-white ml-0.5" />
             </button>
           )}
 
           {/* Bottom Controls Bar (Overlay) */}
           <div
-            className={`absolute bottom-0 inset-x-0 p-3 bg-gradient-to-t from-black/90 via-black/50 to-transparent flex flex-col gap-1.5 transition-opacity duration-300 z-20 ${
+            className={`absolute bottom-0 inset-x-0 p-3 bg-gradient-to-t from-black/85 via-black/45 to-transparent flex flex-col gap-1.5 transition-opacity duration-300 z-20 ${
               !forceHideControls && (showControls || !isPlaying || isFullscreen)
                 ? 'opacity-100 pointer-events-auto'
                 : 'opacity-0 pointer-events-none'
@@ -320,9 +340,9 @@ export const MultiBoxVideoSlot: React.FC<MultiBoxVideoSlotProps> = ({
           >
             {/* Scrubber Track with Visual Progress Fill */}
             <div className="relative w-full flex items-center group/track h-4 cursor-pointer">
-              <div className="absolute inset-x-0 h-1.5 group-hover/track:h-2 rounded-full bg-slate-700/80 transition-all overflow-hidden">
+              <div className="absolute inset-x-0 h-1.5 rounded-full bg-white/20 group-hover/track:bg-white/25 transition-colors overflow-hidden">
                 <div
-                  className="absolute left-0 top-0 bottom-0 bg-gradient-to-r from-cyan-500 to-indigo-500 rounded-full"
+                  className="absolute left-0 top-0 bottom-0 bg-blue-500 rounded-full"
                   style={{
                     width: `${Math.max(0, Math.min(100, (isNaN(progressFraction) ? 0 : progressFraction) * 100))}%`,
                   }}
@@ -339,7 +359,7 @@ export const MultiBoxVideoSlot: React.FC<MultiBoxVideoSlotProps> = ({
                 title={`Progress: ${formatTimestamp(Math.max(0, currentTime - startTime), false)} / ${formatTimestamp(slotEffectiveDuration, false)}`}
               />
               <div
-                className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-white border border-cyan-400 shadow-sm pointer-events-none scale-0 group-hover/track:scale-100 transition-transform z-10"
+                className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-white shadow-sm pointer-events-none scale-0 group-hover/track:scale-100 transition-transform z-10"
                 style={{
                   left: `${Math.max(0, Math.min(100, (isNaN(progressFraction) ? 0 : progressFraction) * 100))}%`,
                 }}
@@ -347,11 +367,11 @@ export const MultiBoxVideoSlot: React.FC<MultiBoxVideoSlotProps> = ({
             </div>
 
             {/* Bottom Actions Row */}
-            <div className="flex items-center justify-between text-xs text-white">
+            <div className="flex items-center justify-between text-xs text-zinc-100">
               <div className="flex items-center gap-2">
                 <button
                   onClick={togglePlay}
-                  className="p-1 rounded-md hover:bg-white/10 text-slate-200 hover:text-white transition-colors"
+                  className="p-1 rounded-md hover:bg-white/10 text-zinc-200 hover:text-white transition-colors"
                   title={isPlaying ? 'Pause' : 'Play'}
                 >
                   {isPlaying ? (
@@ -364,13 +384,13 @@ export const MultiBoxVideoSlot: React.FC<MultiBoxVideoSlotProps> = ({
                 <div className="flex items-center gap-1 group/vol">
                   <button
                     onClick={toggleMute}
-                    className="p-1 rounded-md hover:bg-white/10 text-slate-200 hover:text-white transition-colors"
+                    className="p-1 rounded-md hover:bg-white/10 text-zinc-200 hover:text-white transition-colors"
                     title={isMuted ? 'Unmute' : 'Mute'}
                   >
                     {isMuted || volume === 0 ? (
-                      <VolumeX className="w-4 h-4 text-rose-400" />
+                      <VolumeX className="w-4 h-4 text-red-400 stroke-[1.75]" />
                     ) : (
-                      <Volume2 className="w-4 h-4" />
+                      <Volume2 className="w-4 h-4 stroke-[1.75]" />
                     )}
                   </button>
                   <input
@@ -380,21 +400,45 @@ export const MultiBoxVideoSlot: React.FC<MultiBoxVideoSlotProps> = ({
                     step={0.05}
                     value={volume}
                     onChange={handleVolumeChange}
-                    className="w-14 h-1 bg-slate-700 rounded-lg accent-cyan-400 cursor-pointer appearance-none outline-none"
+                    className="w-14 h-1 bg-[#2c2c34] rounded-lg cursor-pointer appearance-none outline-none"
                     title={`Volume: ${Math.round(volume * 100)}%${isMuted ? ' (Muted)' : ''}`}
                   />
                 </div>
 
-                <span className="font-mono text-[10px] text-slate-300">
+                <span className="font-mono text-[10px] text-zinc-300">
                   {formatTimestamp(Math.max(0, currentTime - startTime), false)} /{' '}
                   {formatTimestamp(slotEffectiveDuration, false)}
                 </span>
               </div>
 
-              {/* Loop badge */}
-              <div className="flex items-center gap-1 text-[10px] font-mono text-cyan-300 font-bold bg-slate-900/80 px-2 py-0.5 rounded-md border border-cyan-500/30">
-                <Repeat className="w-3 h-3 text-cyan-400" />
-                <span>{isScene ? 'LOOPING' : 'WHOLE'}</span>
+              {/* Right-side actions: Fullscreen Rotate + Loop badge */}
+              <div className="flex items-center gap-1.5 shrink-0">
+                {isFullscreen && (
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      rotateClockwise();
+                    }}
+                    className={`flex items-center gap-1 px-1.5 py-0.5 rounded-md border transition-colors cursor-pointer ${
+                      rotation !== 0
+                        ? 'bg-blue-500/15 hover:bg-blue-500/25 text-blue-300 border-blue-500/45'
+                        : 'bg-[#121216]/85 hover:bg-[#1e1e24] text-zinc-200 hover:text-white border-[#2e2e36]'
+                    }`}
+                    title={`Rotate Video 90° clockwise (${rotation}° → ${(rotation + 90) % 360}°)`}
+                    aria-label={`Rotate video clockwise. Current rotation: ${rotation} degrees`}
+                  >
+                    <RotateCw className={`w-3 h-3 stroke-[1.75] ${rotation !== 0 ? 'text-blue-400' : 'text-zinc-300'}`} />
+                    {rotation !== 0 && (
+                      <span className="font-mono text-[10px] font-semibold leading-none">{rotation}°</span>
+                    )}
+                  </button>
+                )}
+
+                <div className="flex items-center gap-1 text-[10px] font-mono text-zinc-300 font-medium bg-[#121216]/85 px-2 py-0.5 rounded-md border border-[#2e2e36]">
+                  <Repeat className="w-3 h-3 text-blue-400 stroke-[1.75]" />
+                  <span>{isScene ? 'LOOPING' : 'WHOLE'}</span>
+                </div>
               </div>
             </div>
           </div>
@@ -403,22 +447,22 @@ export const MultiBoxVideoSlot: React.FC<MultiBoxVideoSlotProps> = ({
         /* Empty Slot Drop Target State */
         <div className="flex flex-col items-center justify-center p-6 text-center select-none cursor-pointer group">
           <div
-            className={`w-14 h-14 rounded-2xl flex items-center justify-center mb-3 transition-all ${
+            className={`w-12 h-12 rounded-xl flex items-center justify-center mb-3 transition-colors border ${
               isDragOver
-                ? 'bg-cyan-500 text-slate-950 scale-110 shadow-lg shadow-cyan-500/50'
-                : 'bg-slate-900 text-slate-400 group-hover:bg-slate-800 group-hover:text-cyan-400 border border-slate-800 group-hover:border-cyan-500/40'
+                ? 'bg-blue-600 text-white border-blue-400'
+                : 'bg-[#18181c] text-zinc-400 group-hover:bg-[#1f1f25] group-hover:text-blue-400 border-[#2a2a31] group-hover:border-blue-500/45'
             }`}
           >
-            {isDragOver ? <Sparkles className="w-7 h-7" /> : <Plus className="w-7 h-7" />}
+            {isDragOver ? <Sparkles className="w-5 h-5 stroke-[1.75]" /> : <Plus className="w-5 h-5 stroke-[1.75]" />}
           </div>
 
-          <span className="font-mono text-xs font-black tracking-wider uppercase text-cyan-400/90 mb-1">
+          <span className="font-mono text-xs font-semibold tracking-wider uppercase text-zinc-400 mb-1">
             Box {slotIndex + 1}
           </span>
-          <p className="text-xs font-bold text-slate-300 group-hover:text-white transition-colors">
+          <p className="text-xs font-medium text-zinc-200 group-hover:text-zinc-100 transition-colors">
             {isDragOver ? 'Drop to Load!' : 'Drop Scene or Whole Video Here'}
           </p>
-          <p className="text-[11px] text-slate-500 mt-1 max-w-[200px]">
+          <p className="text-[11px] text-zinc-500 mt-1 max-w-[200px]">
             Drag any scene or whole video from the MultiBox Scene Bank on the right.
           </p>
         </div>

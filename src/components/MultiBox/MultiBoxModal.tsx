@@ -333,7 +333,7 @@ export const MultiBoxModal: React.FC<MultiBoxModalProps> = ({
       data-multibox-modal="true"
       className={`${
         isFullscreen
-          ? 'fixed inset-0 z-50 w-screen h-screen m-0 p-0 overflow-hidden bg-slate-950 flex flex-col select-none'
+          ? 'fixed inset-0 z-50 w-screen h-screen m-0 p-0 overflow-hidden bg-[#0a0a0c] flex flex-col select-none'
           : 'fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 select-none animate-in fade-in duration-200'
       } ${isFullscreen && !areControlsVisible ? 'cursor-none [&_*]:cursor-none' : ''}`}
     >
@@ -341,7 +341,7 @@ export const MultiBoxModal: React.FC<MultiBoxModalProps> = ({
       {!isFullscreen && (
         <div
           onClick={handleClose}
-          className="fixed inset-0 bg-black/75 backdrop-blur-md cursor-pointer transition-opacity"
+          className="fixed inset-0 bg-black/75 backdrop-blur-sm cursor-pointer transition-opacity"
         />
       )}
 
@@ -349,8 +349,8 @@ export const MultiBoxModal: React.FC<MultiBoxModalProps> = ({
       <div
         className={
           isFullscreen
-            ? 'relative w-full h-full max-w-none max-h-none rounded-none border-none shadow-none bg-slate-950 flex flex-col z-10 overflow-hidden'
-            : 'relative w-full max-w-[96vw] h-[92vh] bg-slate-950/95 border border-slate-800/90 rounded-3xl shadow-2xl overflow-hidden flex flex-col z-10 backdrop-blur-xl'
+            ? 'relative w-full h-full max-w-none max-h-none rounded-none border-none shadow-none bg-[#0a0a0c] flex flex-col z-10 overflow-hidden'
+            : 'relative w-full max-w-[96vw] h-[92vh] bg-[#141417] border border-[#2a2a31] rounded-xl shadow-2xl overflow-hidden flex flex-col z-10'
         }
       >
         {/* Top Header Bar */}
@@ -388,8 +388,8 @@ export const MultiBoxModal: React.FC<MultiBoxModalProps> = ({
             }
           }}
           className={`${
-            isFullscreen ? 'px-4 py-2 bg-slate-900/95' : 'px-5 py-3.5 bg-slate-900/90'
-          } border-b border-slate-800/80 flex flex-wrap items-center justify-between gap-3 shrink-0 transition-opacity duration-300 ${
+            isFullscreen ? 'px-4 py-2 bg-[#121215]' : 'px-5 py-3.5 bg-[#121215]'
+          } border-b border-[#24242a] flex flex-wrap items-center justify-between gap-3 shrink-0 transition-opacity duration-300 ${
             isFullscreen
               ? areControlsVisible
                 ? 'opacity-100 pointer-events-auto'
@@ -399,60 +399,60 @@ export const MultiBoxModal: React.FC<MultiBoxModalProps> = ({
         >
           {/* Logo & Title */}
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-cyan-500 to-indigo-600 flex items-center justify-center text-slate-950 shadow-md shadow-cyan-500/30">
-              <LayoutGrid className="w-4 h-4 stroke-[2.5]" />
+            <div className="w-8 h-8 rounded-lg bg-[#1c1c21] border border-[#2a2a31] flex items-center justify-center text-blue-400">
+              <LayoutGrid className="w-4 h-4 stroke-[2]" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="text-sm font-black text-white tracking-wider uppercase">
-                  MultiBox <span className="text-cyan-400">Workspace</span>
+                <h2 className="text-sm font-semibold text-zinc-100 tracking-wider uppercase">
+                  MultiBox <span className="text-blue-400">Workspace</span>
                 </h2>
-                <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-cyan-950/80 text-cyan-300 border border-cyan-500/40">
+                <span className="text-[10px] font-mono font-medium px-2 py-0.5 rounded-md bg-[#1c1c21] text-zinc-300 border border-[#2a2a31]">
                   {visibleSlotCount} {visibleSlotCount === 1 ? 'Box' : 'Boxes'} Active
                 </span>
                 {isFullscreen && (
-                  <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-emerald-950/80 text-emerald-300 border border-emerald-500/40 animate-pulse hidden sm:inline">
+                  <span className="text-[10px] font-mono font-medium px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 hidden sm:inline">
                     Fullscreen (F)
                   </span>
                 )}
               </div>
-              <p className="text-[11px] text-slate-400 hidden sm:block">
+              <p className="text-[11px] text-zinc-500 hidden sm:block">
                 Simultaneous multi-video scene grid • Drag or click items into any box
               </p>
             </div>
           </div>
 
           {/* Snap Layout Selector (Windows 11 Snap style - Requirement 4 & 5) */}
-          <div className="flex items-center gap-2 bg-slate-950 p-1.5 rounded-2xl border border-slate-800">
-            <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 px-2 hidden md:inline">
+          <div className="flex items-center gap-1 bg-[#0e0e11] p-1 rounded-lg border border-[#24242a]">
+            <span className="text-[10px] font-semibold uppercase tracking-wider text-zinc-500 px-2 hidden md:inline">
               Layout:
             </span>
 
             {/* 1 Box */}
             <button
               onClick={() => setLayout('1-box')}
-              className={`p-1.5 px-2 rounded-xl flex items-center gap-1.5 transition-all text-xs font-bold ${
+              className={`p-1.5 px-2 rounded-md flex items-center gap-1.5 transition-colors text-xs font-medium border ${
                 layout === '1-box'
-                  ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-400/80 shadow-md shadow-cyan-500/20'
-                  : 'text-slate-400 hover:text-white hover:bg-slate-800 border border-transparent'
+                  ? 'bg-blue-500/15 text-blue-300 border-blue-500/50'
+                  : 'text-zinc-400 hover:text-zinc-100 hover:bg-[#1c1c21] border-transparent'
               }`}
               title="1 Box: Single Large Display"
             >
-              <div className="w-4 h-3 rounded-xs border-2 border-current" />
+              <div className="w-4 h-3 rounded-[2px] border-[1.5px] border-current" />
               <span className="text-[11px] font-mono">1</span>
             </button>
 
             {/* 2 Boxes */}
             <button
               onClick={() => setLayout('2-box')}
-              className={`p-1.5 px-2 rounded-xl flex items-center gap-1.5 transition-all text-xs font-bold ${
+              className={`p-1.5 px-2 rounded-md flex items-center gap-1.5 transition-colors text-xs font-medium border ${
                 layout === '2-box'
-                  ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-400/80 shadow-md shadow-cyan-500/20'
-                  : 'text-slate-400 hover:text-white hover:bg-slate-800 border border-transparent'
+                  ? 'bg-blue-500/15 text-blue-300 border-blue-500/50'
+                  : 'text-zinc-400 hover:text-zinc-100 hover:bg-[#1c1c21] border-transparent'
               }`}
               title="2 Boxes: Side-by-Side Display"
             >
-              <div className="w-4 h-3 rounded-xs border-2 border-current flex divide-x divide-current">
+              <div className="w-4 h-3 rounded-[2px] border-[1.5px] border-current flex divide-x divide-current">
                 <div className="w-1/2 h-full" />
                 <div className="w-1/2 h-full" />
               </div>
@@ -462,14 +462,14 @@ export const MultiBoxModal: React.FC<MultiBoxModalProps> = ({
             {/* 3A: 1 Large Left + 2 Stacked Right */}
             <button
               onClick={() => setLayout('3A')}
-              className={`p-1.5 px-2 rounded-xl flex items-center gap-1.5 transition-all text-xs font-bold ${
+              className={`p-1.5 px-2 rounded-md flex items-center gap-1.5 transition-colors text-xs font-medium border ${
                 layout === '3A' || layout === '3-box'
-                  ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-400/80 shadow-md shadow-cyan-500/20'
-                  : 'text-slate-400 hover:text-white hover:bg-slate-800 border border-transparent'
+                  ? 'bg-blue-500/15 text-blue-300 border-blue-500/50'
+                  : 'text-zinc-400 hover:text-zinc-100 hover:bg-[#1c1c21] border-transparent'
               }`}
               title="3A: 1 Large Left + 2 Stacked Right"
             >
-              <div className="w-4 h-3 rounded-xs border-2 border-current flex divide-x divide-current">
+              <div className="w-4 h-3 rounded-[2px] border-[1.5px] border-current flex divide-x divide-current">
                 <div className="w-1/2 h-full" />
                 <div className="w-1/2 h-full flex flex-col divide-y divide-current">
                   <div className="h-1/2" />
@@ -482,14 +482,14 @@ export const MultiBoxModal: React.FC<MultiBoxModalProps> = ({
             {/* 3B: 1 Large Top + 2 Side-by-Side Bottom */}
             <button
               onClick={() => setLayout('3B')}
-              className={`p-1.5 px-2 rounded-xl flex items-center gap-1.5 transition-all text-xs font-bold ${
+              className={`p-1.5 px-2 rounded-md flex items-center gap-1.5 transition-colors text-xs font-medium border ${
                 layout === '3B'
-                  ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-400/80 shadow-md shadow-cyan-500/20'
-                  : 'text-slate-400 hover:text-white hover:bg-slate-800 border border-transparent'
+                  ? 'bg-blue-500/15 text-blue-300 border-blue-500/50'
+                  : 'text-zinc-400 hover:text-zinc-100 hover:bg-[#1c1c21] border-transparent'
               }`}
               title="3B: 1 Large Top + 2 Side-by-Side Bottom"
             >
-              <div className="w-4 h-3 rounded-xs border-2 border-current flex flex-col divide-y divide-current">
+              <div className="w-4 h-3 rounded-[2px] border-[1.5px] border-current flex flex-col divide-y divide-current">
                 <div className="h-1/2 w-full" />
                 <div className="h-1/2 w-full flex divide-x divide-current">
                   <div className="w-1/2" />
@@ -502,14 +502,14 @@ export const MultiBoxModal: React.FC<MultiBoxModalProps> = ({
             {/* 4 Boxes (2x2 Grid - Default) */}
             <button
               onClick={() => setLayout('4-box')}
-              className={`p-1.5 px-2 rounded-xl flex items-center gap-1.5 transition-all text-xs font-bold ${
+              className={`p-1.5 px-2 rounded-md flex items-center gap-1.5 transition-colors text-xs font-medium border ${
                 layout === '4-box'
-                  ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-400/80 shadow-md shadow-cyan-500/20'
-                  : 'text-slate-400 hover:text-white hover:bg-slate-800 border border-transparent'
+                  ? 'bg-blue-500/15 text-blue-300 border-blue-500/50'
+                  : 'text-zinc-400 hover:text-zinc-100 hover:bg-[#1c1c21] border-transparent'
               }`}
               title="4 Boxes: 2x2 Quad Grid (Default)"
             >
-              <div className="w-4 h-3 rounded-xs border-2 border-current grid grid-cols-2 grid-rows-2">
+              <div className="w-4 h-3 rounded-[2px] border-[1.5px] border-current grid grid-cols-2 grid-rows-2">
                 <div className="border-r border-b border-current" />
                 <div className="border-b border-current" />
                 <div className="border-r border-current" />
@@ -524,34 +524,34 @@ export const MultiBoxModal: React.FC<MultiBoxModalProps> = ({
             {/* Toggle Scene Bank Sidebar */}
             <button
               onClick={() => setShowSceneBank((prev) => !prev)}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-bold transition-all ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-medium transition-colors ${
                 showSceneBank
-                  ? 'bg-indigo-500/20 text-indigo-300 border-indigo-500/40 shadow-sm'
-                  : 'bg-slate-800/80 text-slate-400 border-slate-700/80 hover:text-white'
+                  ? 'bg-blue-500/15 text-blue-300 border-blue-500/45'
+                  : 'bg-[#1c1c21] text-zinc-400 border-[#2a2a31] hover:text-zinc-100 hover:bg-[#26262d]'
               }`}
               title={showSceneBank ? 'Hide MultiBox Scene Bank' : 'Show MultiBox Scene Bank'}
             >
-              <Layers className="w-3.5 h-3.5" />
+              <Layers className="w-3.5 h-3.5 stroke-[1.75]" />
               <span className="hidden sm:inline">Bank</span>
             </button>
 
             {/* Clear All Visible Boxes Button */}
             <button
               onClick={handleClearAll}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-850 hover:bg-rose-500/20 text-slate-300 hover:text-rose-300 border border-slate-700/80 hover:border-rose-500/40 text-xs font-bold transition-all"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#1c1c21] hover:bg-red-500/15 text-zinc-300 hover:text-red-300 border border-[#2a2a31] hover:border-red-500/35 text-xs font-medium transition-colors"
               title="Clear all boxes to empty state"
             >
-              <Trash2 className="w-3.5 h-3.5" />
+              <Trash2 className="w-3.5 h-3.5 stroke-[1.75]" />
               <span className="hidden sm:inline">Clear Boxes</span>
             </button>
 
             {/* MultiBox Fullscreen Toggle Button (Requirement 1 & 2) */}
             <button
               onClick={toggleFullscreen}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-bold transition-all shadow-sm ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-medium transition-colors ${
                 isFullscreen
-                  ? 'bg-cyan-500/25 text-cyan-300 border-cyan-400 hover:bg-cyan-500/35 shadow-cyan-500/20'
-                  : 'bg-slate-800/90 text-slate-200 border-slate-700/80 hover:bg-slate-700 hover:text-white'
+                  ? 'bg-blue-500/15 text-blue-300 border-blue-500/50 hover:bg-blue-500/25'
+                  : 'bg-[#1c1c21] text-zinc-200 border-[#2a2a31] hover:bg-[#26262d] hover:text-zinc-100'
               }`}
               title={
                 isFullscreen
@@ -560,12 +560,12 @@ export const MultiBoxModal: React.FC<MultiBoxModalProps> = ({
               }
             >
               {isFullscreen ? (
-                <Minimize2 className="w-3.5 h-3.5 text-cyan-400" />
+                <Minimize2 className="w-3.5 h-3.5 text-blue-400 stroke-[1.75]" />
               ) : (
-                <Maximize2 className="w-3.5 h-3.5 text-cyan-400" />
+                <Maximize2 className="w-3.5 h-3.5 text-zinc-400 stroke-[1.75]" />
               )}
               <span>{isFullscreen ? 'Exit Fullscreen' : 'Fullscreen'}</span>
-              <kbd className="hidden sm:inline px-1.5 py-0.2 rounded bg-slate-900 border border-slate-700 text-[10px] font-mono text-cyan-300 font-bold">
+              <kbd className="hidden sm:inline px-1.5 py-0.2 rounded bg-[#0e0e11] border border-[#2e2e36] text-[10px] font-mono text-zinc-400 font-medium">
                 F
               </kbd>
             </button>
@@ -573,10 +573,10 @@ export const MultiBoxModal: React.FC<MultiBoxModalProps> = ({
             {/* Close Overlay Button */}
             <button
               onClick={handleClose}
-              className="p-2 rounded-xl bg-slate-800/90 hover:bg-rose-600 text-slate-300 hover:text-white border border-slate-700 transition-all shadow-md group"
+              className="p-2 rounded-lg bg-[#1c1c21] hover:bg-red-600 text-zinc-400 hover:text-white border border-[#2a2a31] hover:border-red-500/50 transition-colors"
               title="Close MultiBox Window (Esc)"
             >
-              <X className="w-4 h-4 group-hover:scale-110 transition-transform" />
+              <X className="w-4 h-4 stroke-[1.75]" />
             </button>
           </div>
         </div>
@@ -585,7 +585,7 @@ export const MultiBoxModal: React.FC<MultiBoxModalProps> = ({
         <div className="flex-1 flex overflow-hidden min-h-0">
           {/* LEFT: Dynamic Grid Video Workspace */}
           <div
-            className={`flex-1 overflow-hidden flex flex-col min-h-0 bg-slate-950/60 ${
+            className={`flex-1 overflow-hidden flex flex-col min-h-0 bg-[#0a0a0c] ${
               isFullscreen ? 'p-2 sm:p-2.5' : 'p-3 sm:p-4'
             }`}
           >

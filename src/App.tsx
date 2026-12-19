@@ -941,42 +941,35 @@ export default function App() {
   ]);
 
   return (
-    <div className="min-h-screen bg-[#080b11] text-slate-100 flex flex-col font-sans selection:bg-cyan-500 selection:text-black">
-      {/* Background Decorative Gradient Orbs */}
-      <div className="fixed top-0 left-1/4 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none -z-10" />
-      <div className="fixed bottom-10 right-1/4 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none -z-10" />
-
+    <div className="min-h-screen bg-[#0c0c0e] text-zinc-100 flex flex-col font-sans selection:bg-blue-500/40 selection:text-white">
       {/* Top Header Navbar */}
-      <header className="w-full bg-slate-900/80 border-b border-slate-800/80 px-6 py-4 flex items-center justify-between shadow-2xl backdrop-blur-xl sticky top-0 z-40">
-        <div className="flex items-center gap-3.5">
-          <div className="relative group cursor-pointer">
-            <div className="absolute -inset-1 rounded-2xl bg-gradient-to-r from-cyan-400 via-sky-500 to-indigo-600 opacity-70 blur group-hover:opacity-100 transition-opacity"></div>
-            <div className="relative w-10 h-10 rounded-2xl bg-slate-950 flex items-center justify-center border border-white/20 text-white shadow-xl">
-              <Repeat className="w-5 h-5 text-cyan-400 animate-spin" style={{ animationDuration: '8s' }} />
-            </div>
+      <header className="w-full bg-[#121215] border-b border-[#232328] px-6 py-3 flex items-center justify-between sticky top-0 z-40">
+        <div className="flex items-center gap-3">
+          <div className="w-8 h-8 rounded-lg bg-[#1c1c21] flex items-center justify-center border border-[#2e2e36] text-blue-400">
+            <Repeat className="w-4 h-4 stroke-[2]" />
           </div>
 
           <div>
-            <span className="text-xl md:text-2xl font-extrabold tracking-tight bg-gradient-to-r from-white via-cyan-200 to-indigo-300 bg-clip-text text-transparent drop-shadow-sm font-sans">
-              Loop<span className="text-cyan-400">Deck</span>
+            <span className="text-lg font-bold tracking-tight text-zinc-100 font-sans">
+              Loop<span className="text-blue-400">Deck</span>
             </span>
           </div>
         </div>
 
         {/* Header Right Actions */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5">
           {activeVideo && (
-            <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-850/80 border border-slate-700/80 text-xs shadow-sm">
-              <span className="text-slate-400 font-medium">Active:</span>
-              <span className="font-bold text-cyan-300 font-mono max-w-[160px] truncate" title={activeVideo.name}>
+            <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#18181c] border border-[#27272e] text-xs">
+              <span className="text-zinc-500 font-medium">Active:</span>
+              <span className="font-medium text-zinc-200 font-mono max-w-[160px] truncate" title={activeVideo.name}>
                 {activeVideo.name}
               </span>
               <button
                 onClick={() => handleRequestRemoveVideo(activeVideo.id)}
-                className="ml-1 p-1 rounded-md text-slate-400 hover:text-rose-400 hover:bg-rose-500/20 transition-colors"
+                className="ml-0.5 p-1 rounded-md text-zinc-500 hover:text-red-400 hover:bg-red-500/10 transition-colors cursor-pointer"
                 title="Remove active video from deck"
               >
-                <Trash2 className="w-3.5 h-3.5" />
+                <Trash2 className="w-3.5 h-3.5 stroke-[1.75]" />
               </button>
             </div>
           )}
@@ -984,25 +977,25 @@ export default function App() {
           {/* MultiBox Button (Requirement 1) */}
           <button
             onClick={handleOpenMultiBox}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-600 via-purple-600 to-cyan-600 hover:from-indigo-500 hover:via-purple-500 hover:to-cyan-500 text-white text-xs font-extrabold shadow-lg shadow-indigo-600/30 cursor-pointer transition-all hover:scale-103 active:scale-97 border border-white/10 group"
+            className="flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-[#1d1d22] hover:bg-[#26262d] text-zinc-200 hover:text-white text-xs font-medium cursor-pointer transition-colors border border-[#2e2e36] hover:border-[#3e3e48]"
             title="Open MultiBox multi-video workspace"
           >
-            <LayoutGrid className="w-3.5 h-3.5 stroke-[2.5] text-cyan-200 group-hover:rotate-12 transition-transform" />
+            <LayoutGrid className="w-3.5 h-3.5 stroke-[1.75] text-blue-400" />
             <span>MultiBox</span>
           </button>
 
           {/* Link Video Button */}
           <button
             onClick={() => setIsLinkVideoModalOpen(true)}
-            className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-750 text-slate-200 hover:text-white text-xs font-bold border border-slate-700/80 shadow-md shadow-slate-950/40 cursor-pointer transition-all hover:scale-103 active:scale-97 group"
+            className="flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-[#1d1d22] hover:bg-[#26262d] text-zinc-200 hover:text-white text-xs font-medium border border-[#2e2e36] hover:border-[#3e3e48] cursor-pointer transition-colors"
             title="Link remote video by URL"
           >
-            <Link2 className="w-3.5 h-3.5 text-cyan-400 group-hover:scale-110 transition-transform" />
+            <Link2 className="w-3.5 h-3.5 stroke-[1.75] text-zinc-400" />
             <span>Link Video</span>
           </button>
 
-          <label className="flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-500 via-sky-500 to-indigo-600 hover:from-cyan-400 hover:via-sky-400 hover:to-indigo-500 text-white text-xs font-extrabold shadow-lg shadow-cyan-500/25 cursor-pointer transition-all hover:scale-103 active:scale-97">
-            <Upload className="w-3.5 h-3.5" />
+          <label className="flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 active:bg-blue-700 text-white text-xs font-semibold cursor-pointer transition-colors border border-blue-500/50">
+            <Upload className="w-3.5 h-3.5 stroke-[2]" />
             <span>{videos.length === 0 ? 'Upload Videos' : 'Add Videos'}</span>
             <input
               type="file"
@@ -1027,41 +1020,37 @@ export default function App() {
           {/* Loaded Videos Horizontal Selector Strip (when multiple videos loaded) */}
           {videos.length > 1 && (
             <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
-              <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider pl-1 shrink-0 flex items-center gap-1.5">
-                <Film className="w-3.5 h-3.5 text-cyan-400" />
+              <span className="text-[11px] font-medium text-zinc-500 uppercase tracking-wider pl-1 shrink-0 flex items-center gap-1.5">
+                <Film className="w-3.5 h-3.5 stroke-[1.75] text-zinc-400" />
                 Video Deck ({videos.length}):
               </span>
               <button
                 onClick={() => setIsLinkVideoModalOpen(true)}
-                className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-slate-900/80 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-800 text-xs font-bold transition-all shrink-0 cursor-pointer"
+                className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#18181c] hover:bg-[#222228] text-zinc-300 hover:text-white border border-[#27272e] text-xs font-medium transition-colors shrink-0 cursor-pointer"
                 title="Add another video via URL"
               >
-                <Link2 className="w-3 h-3 text-cyan-400" />
+                <Link2 className="w-3 h-3 stroke-[1.75] text-zinc-400" />
                 <span>Link URL</span>
               </button>
               {videos.map((vid) => {
-                const vidColor = vid.color || '#06b6d4';
+                const vidColor = vid.color || '#3b82f6';
                 const isSelected = vid.id === activeVideoId;
                 return (
                   <button
                     key={vid.id}
                     onClick={() => handleSwitchVideo(vid.id)}
-                    className={`flex items-center gap-2 px-3 py-1.5 rounded-xl border text-xs font-bold transition-all shrink-0 ${
+                    className={`flex items-center gap-2 px-3 py-1.5 rounded-lg border text-xs font-medium transition-colors shrink-0 cursor-pointer ${
                       isSelected
-                        ? 'bg-slate-800 text-white shadow-sm'
-                        : 'bg-slate-900/80 hover:bg-slate-800 text-slate-400 hover:text-white border-slate-800'
+                        ? 'bg-[#202026] text-white border-blue-500/70'
+                        : 'bg-[#141417] hover:bg-[#1c1c21] text-zinc-400 hover:text-zinc-100 border-[#24242a]'
                     }`}
-                    style={{
-                      borderColor: isSelected ? vidColor : undefined,
-                      boxShadow: isSelected ? `0 0 10px ${vidColor}30` : undefined,
-                    }}
                   >
                     <span
-                      className="w-2.5 h-2.5 rounded-full shrink-0"
-                      style={{ backgroundColor: vidColor, boxShadow: `0 0 6px ${vidColor}80` }}
+                      className="w-2 h-2 rounded-full shrink-0"
+                      style={{ backgroundColor: vidColor }}
                     />
                     <span className="truncate max-w-[160px]">{vid.name}</span>
-                    <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-slate-950 text-slate-400 border border-slate-800">
+                    <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-[#0e0e11] text-zinc-400 border border-[#27272e]">
                       {scenes.filter((s) => s.videoId === vid.id).length}
                     </span>
                   </button>
@@ -1256,14 +1245,14 @@ export default function App() {
       />
 
       {/* Footer */}
-      <footer className="w-full bg-slate-900/60 border-t border-slate-800/80 px-6 py-3.5 text-xs text-slate-400 flex flex-wrap items-center justify-between gap-3">
+      <footer className="w-full bg-[#101013] border-t border-[#202025] px-6 py-3 text-xs text-zinc-500 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
-          <span className="font-extrabold text-slate-300">LoopDeck</span>
-          <span className="text-slate-600">•</span>
+          <span className="font-semibold text-zinc-300">LoopDeck</span>
+          <span className="text-zinc-700">·</span>
           <span>Multi-Deck Performance Video Sampler</span>
         </div>
-        <div className="flex items-center gap-4 text-[11px] text-slate-400">
-          <span>Keyboard: Space (Play/Pause) • Esc (Stop Loop) • 1-9/A-Z (Cross-Video Triggers)</span>
+        <div className="flex items-center gap-4 text-[11px] text-zinc-500">
+          <span>Keyboard: Space (Play/Pause) · Esc (Stop Loop) · 1-9/A-Z (Cross-Video Triggers)</span>
         </div>
       </footer>
     </div>

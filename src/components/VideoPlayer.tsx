@@ -4,7 +4,8 @@ import { formatTimestamp, formatDuration } from '../utils/time';
 import { getVolumeColor, getVolumeTrackStyle } from '../utils/volumeColor';
 import { VRCanvas, VRCanvasHandle } from './VRPlayer/VRCanvas';
 import { VRControlsOverlay } from './VRPlayer/VRControlsOverlay';
-import { Play, Film, Volume2, VolumeX, Minimize2, Video, Upload, Glasses, Link2 } from 'lucide-react';
+import { Play, Film, Volume2, VolumeX, Minimize2, Video, Upload, Glasses, Link2, RotateCw } from 'lucide-react';
+import { useVideoRotation } from '../hooks/useVideoRotation';
 
 export interface VideoPlayerRef {
   play: () => Promise<void>;
@@ -500,6 +501,18 @@ export const VideoPlayer = forwardRef<VideoPlayerRef, VideoPlayerProps>(
     }, [activeScene?.id, isVREnabled]);
 
     const [isFullscreen, setIsFullscreen] = useState(false);
+    const getActiveVideoElement = useCallback(() => {
+      return activeSlotRef.current === 'A' ? videoRefA.current : videoRefB.current;
+    }, []);
+    const {
+      rotation,
+      rotateClockwise,
+      resetRotation,
+      refreshRotationScale,
+      rotationWrapperStyle,
+    } = useVideoRotation(containerRef, isFullscreen, {
+      getVideoElement: getActiveVideoElement,
+    });
     const [areControlsVisible, setAreControlsVisible] = useState(true);
     const inactivityTimeoutRef = useRef<NodeJS.Timeout | null>(null);
     const isInteractingWithControlsRef = useRef(false);
@@ -572,7 +585,8 @@ export const VideoPlayer = forwardRef<VideoPlayerRef, VideoPlayerProps>(
         const isFS = !!document.fullscreenElement;
         setIsFullscreen(isFS);
         if (!isFS) {
-          // When exiting fullscreen, restore normal UI visibility and behavior
+          // When exiting fullscreen, reset rotation and restore normal UI visibility
+          resetRotation();
           setAreControlsVisible(true);
           isInteractingWithControlsRef.current = false;
           setIsDraggingSeek(false);
@@ -602,7 +616,7 @@ export const VideoPlayer = forwardRef<VideoPlayerRef, VideoPlayerProps>(
         document.removeEventListener('fullscreenchange', handleFullscreenChange);
         document.removeEventListener('webkitfullscreenchange', handleFullscreenChange);
       };
-    }, []);
+    }, [resetRotation]);
 
     // Fullscreen mouse activity & inactivity listener
     useEffect(() => {
@@ -716,18 +730,24 @@ export const VideoPlayer = forwardRef<VideoPlayerRef, VideoPlayerProps>(
         onDragOver={handleDragOver}
         onDragLeave={handleDragLeave}
         onDrop={handleDrop}
-        className={`relative w-full bg-slate-950 overflow-hidden shadow-2xl border transition-all duration-300 flex items-center justify-center group select-none ${
+        className={`relative w-full bg-[#070709] overflow-hidden flex items-center justify-center group select-none ${
           isFullscreen
-            ? 'h-full max-h-none min-h-0 rounded-none border-none'
-            : 'aspect-video max-h-[64vh] min-h-[340px] rounded-2xl'
-        } ${
-          activeScene
-            ? 'border-cyan-500/50 shadow-cyan-500/10 ring-1 ring-cyan-500/30'
-            : 'border-slate-800 hover:border-slate-700'
+            ? 'h-full max-h-none min-h-0 rounded-none border-none ring-0'
+            : `aspect-video max-h-[64vh] min-h-[340px] rounded-xl border transition-[border-color,box-shadow] duration-200 ${
+                activeScene
+                  ? 'border-blue-500/60 ring-1 ring-blue-500/20'
+                  : 'border-[#24242a] hover:border-[#32323a]'
+              }`
         } ${isFullscreen && !areControlsVisible ? 'cursor-none [&_*]:cursor-none' : ''}`}
       >
         {videoSrc ? (
           <>
+            {/* Single GPU-composited rotation wrapper so dual <video> elements
+                and the VR canvas never change layout dimensions or recreate layers */}
+            <div
+              style={rotationWrapperStyle}
+              className={`absolute inset-0 w-full h-full ${isVREnabled ? 'z-20' : 'z-10'}`}
+            >
             {/* Primary Video Element A */}
             <video
               ref={videoRefA}
@@ -741,7 +761,10 @@ export const VideoPlayer = forwardRef<VideoPlayerRef, VideoPlayerProps>(
                   onTimeUpdate(ct, dur);
                 }
               }}
-              onLoadedMetadata={() => handleLoadedMetadata('A')}
+              onLoadedMetadata={() => {
+                handleLoadedMetadata('A');
+                refreshRotationScale();
+              }}
               onCanPlay={() => handleCanPlay('A')}
               onLoadStart={() => {
                 if (videoRefA.current) {
@@ -807,7 +830,10 @@ export const VideoPlayer = forwardRef<VideoPlayerRef, VideoPlayerProps>(
                   onTimeUpdate(ct, dur);
                 }
               }}
-              onLoadedMetadata={() => handleLoadedMetadata('B')}
+              onLoadedMetadata={() => {
+                handleLoadedMetadata('B');
+                refreshRotationScale();
+              }}
               onCanPlay={() => handleCanPlay('B')}
               onLoadStart={() => {
                 if (videoRefB.current) {
@@ -884,6 +910,7 @@ export const VideoPlayer = forwardRef<VideoPlayerRef, VideoPlayerProps>(
                 />
               </div>
             )}
+            </div>
 
             {/* Top-Left Hover-Only Video Name & VR Button & VR Controls (Requirement 1, 2, 17) */}
             <div
@@ -913,8 +940,8 @@ export const VideoPlayer = forwardRef<VideoPlayerRef, VideoPlayerProps>(
             >
               <div className={`flex flex-wrap items-center gap-2 ${isFullscreen ? '' : 'pointer-events-auto'}`}>
                 {videoFileName && (
-                  <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-950/85 backdrop-blur-md border border-slate-800 text-xs text-slate-200 shadow-xl font-bold tracking-wide">
-                    <Film className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
+                  <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#121216]/95 border border-[#2e2e36] text-xs text-zinc-200 font-medium tracking-tight">
+                    <Film className="w-3.5 h-3.5 text-blue-400 shrink-0 stroke-[1.75]" />
                     <span className="max-w-[260px] truncate">{videoFileName}</span>
                   </div>
                 )}
@@ -922,14 +949,14 @@ export const VideoPlayer = forwardRef<VideoPlayerRef, VideoPlayerProps>(
                 {/* VR Toggle Button (Requirement 1) */}
                 <button
                   onClick={handleToggleVR}
-                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-black tracking-wider transition-all shadow-xl border cursor-pointer ${
+                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold tracking-wide transition-colors border cursor-pointer ${
                     isVREnabled
-                      ? 'bg-gradient-to-r from-cyan-500 to-indigo-600 text-slate-950 border-cyan-300 shadow-cyan-500/40 scale-105'
-                      : 'bg-slate-950/85 hover:bg-slate-800 text-cyan-400 hover:text-white border-slate-700/80 hover:border-cyan-500/50'
+                      ? 'bg-blue-600 text-white border-blue-500 hover:bg-blue-500'
+                      : 'bg-[#121216]/95 hover:bg-[#1e1e24] text-zinc-200 hover:text-white border-[#2e2e36] hover:border-[#3f3f4a]'
                   }`}
                   title={isVREnabled ? 'Exit VR Mode' : 'Activate VR Mode for this video'}
                 >
-                  <Glasses className="w-4 h-4 stroke-[2.5]" />
+                  <Glasses className="w-3.5 h-3.5 stroke-[1.75]" />
                   <span>VR</span>
                 </button>
               </div>
@@ -968,8 +995,8 @@ export const VideoPlayer = forwardRef<VideoPlayerRef, VideoPlayerProps>(
                     : 'opacity-0 group-hover:opacity-100 pointer-events-auto'
                 }`}
               >
-                <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-cyan-600/90 to-indigo-600/90 border border-white/30 text-white flex items-center justify-center backdrop-blur-md shadow-2xl hover:scale-110 transition-transform">
-                  <Play className="w-7 h-7 ml-0.5 text-white fill-white" />
+                <div className="w-14 h-14 rounded-full bg-[#141418]/92 border border-white/15 text-white flex items-center justify-center hover:scale-105 transition-transform">
+                  <Play className="w-6 h-6 ml-0.5 text-white fill-white" />
                 </div>
               </div>
             )}
@@ -1014,32 +1041,32 @@ export const VideoPlayer = forwardRef<VideoPlayerRef, VideoPlayerProps>(
                       resetInactivityTimer();
                     }
                   }}
-                  className="flex-1 min-w-0 flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-slate-950/90 backdrop-blur-xl border border-slate-700/80 shadow-2xl pointer-events-auto"
+                  className="flex-1 min-w-0 flex items-center gap-3 px-4 py-2 rounded-xl bg-[#121216]/95 border border-[#2e2e36] pointer-events-auto"
                 >
                   {/* Current Playback Timestamp */}
-                  <span className="font-mono text-xs font-bold text-cyan-400 shrink-0 select-none">
+                  <span className="font-mono text-xs font-medium text-zinc-100 shrink-0 select-none">
                     {formatTimestamp(effectiveTime, false)}
                   </span>
 
                   {/* Interactive Progress Bar Track */}
                   <div className="relative flex-1 flex items-center h-5 group/seek cursor-pointer">
-                    {/* Background Track with Played Gradient */}
-                    <div className="absolute inset-x-0 h-1.5 group-hover/seek:h-2 rounded-full bg-slate-800/90 transition-all overflow-hidden">
+                    {/* Background Track with Played Fill */}
+                    <div className="absolute inset-x-0 h-1.5 rounded-full bg-[#2a2a31] group-hover/seek:bg-[#34343d] transition-colors overflow-hidden">
                       {/* Active Scene Highlight (if scene is looping) */}
                       {activeScene && effectiveDuration > 0 && (
                         <div
-                          className="absolute top-0 bottom-0 opacity-40 transition-all"
+                          className="absolute top-0 bottom-0 opacity-35"
                           style={{
                             left: `${Math.max(0, Math.min(100, (activeScene.startTime / effectiveDuration) * 100))}%`,
                             width: `${Math.max(0, Math.min(100, ((activeScene.endTime - activeScene.startTime) / effectiveDuration) * 100))}%`,
-                            backgroundColor: activeScene.color || '#06b6d4',
+                            backgroundColor: activeScene.color || '#3b82f6',
                           }}
                         />
                       )}
 
                       {/* Played Progress Fill */}
                       <div
-                        className="absolute left-0 top-0 bottom-0 bg-gradient-to-r from-cyan-500 via-sky-400 to-indigo-500 rounded-full"
+                        className="absolute left-0 top-0 bottom-0 bg-blue-500 rounded-full"
                         style={{
                           width: `${effectiveDuration > 0 ? Math.max(0, Math.min(100, (effectiveTime / effectiveDuration) * 100)) : 0}%`,
                         }}
@@ -1077,7 +1104,7 @@ export const VideoPlayer = forwardRef<VideoPlayerRef, VideoPlayerProps>(
 
                     {/* Draggable Scrubber Thumb */}
                     <div
-                      className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-white border-2 border-cyan-400 shadow-md shadow-cyan-500/50 pointer-events-none scale-0 group-hover/seek:scale-100 transition-transform z-10"
+                      className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-white border border-blue-500 shadow pointer-events-none scale-0 group-hover/seek:scale-100 transition-transform z-10"
                       style={{
                         left: `${effectiveDuration > 0 ? Math.max(0, Math.min(100, (effectiveTime / effectiveDuration) * 100)) : 0}%`,
                       }}
@@ -1085,7 +1112,7 @@ export const VideoPlayer = forwardRef<VideoPlayerRef, VideoPlayerProps>(
                   </div>
 
                   {/* Total Video Duration Timestamp */}
-                  <span className="font-mono text-xs font-semibold text-slate-400 shrink-0 select-none">
+                  <span className="font-mono text-xs font-normal text-zinc-400 shrink-0 select-none">
                     {formatTimestamp(effectiveDuration, false)}
                   </span>
                 </div>
@@ -1112,7 +1139,7 @@ export const VideoPlayer = forwardRef<VideoPlayerRef, VideoPlayerProps>(
                       inactivityTimeoutRef.current = null;
                     }
                   }}
-                  className="flex items-center gap-3 px-4 py-2 rounded-2xl bg-slate-950/90 backdrop-blur-xl border border-slate-700/80 shadow-2xl pointer-events-auto shrink-0 select-none"
+                  className="flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-[#121216]/95 border border-[#2e2e36] pointer-events-auto shrink-0 select-none"
                 >
                   {/* Mute/Unmute Button */}
                   <button
@@ -1122,14 +1149,14 @@ export const VideoPlayer = forwardRef<VideoPlayerRef, VideoPlayerProps>(
                         onToggleMute();
                       }
                     }}
-                    className="p-1.5 rounded-xl hover:bg-slate-800 text-slate-300 hover:text-white transition-colors"
+                    className="p-1.5 rounded-lg hover:bg-[#23232a] text-zinc-300 hover:text-white transition-colors cursor-pointer"
                     title={isMuted ? 'Unmute (M)' : 'Mute (M)'}
                   >
                     {isMuted || volume === 0 ? (
-                      <VolumeX className="w-4 h-4 text-rose-400" />
+                      <VolumeX className="w-4 h-4 text-red-400 stroke-[1.75]" />
                     ) : (
                       <Volume2
-                        className="w-4 h-4 transition-colors"
+                        className="w-4 h-4 transition-colors stroke-[1.75]"
                         style={{ color: getVolumeColor(volume) }}
                       />
                     )}
@@ -1159,23 +1186,45 @@ export const VideoPlayer = forwardRef<VideoPlayerRef, VideoPlayerProps>(
                           }
                         }}
                         style={getVolumeTrackStyle(volume, isMuted)}
-                        className="w-20 sm:w-24 h-1.5 rounded-lg appearance-none cursor-pointer transition-all"
+                        className="w-20 sm:w-24 h-1 rounded-full appearance-none cursor-pointer transition-colors"
                         title={`Volume: ${Math.round(volume * 100)}%${isMuted ? ' (Muted)' : ''}`}
                       />
                       <div
-                        className="absolute left-1/2 top-0 bottom-0 w-0.5 pointer-events-none bg-slate-900/90 -translate-x-1/2"
+                        className="absolute left-1/2 top-0 bottom-0 w-0.5 pointer-events-none bg-[#121216] -translate-x-1/2"
                         title="100% (Default Volume)"
                       />
                     </div>
                     <span
-                      className="font-mono text-[10px] font-bold min-w-[38px] text-right transition-colors"
-                      style={{ color: isMuted ? '#94a3b8' : getVolumeColor(volume) }}
+                      className="font-mono text-[11px] font-medium min-w-[40px] text-right transition-colors"
+                      style={{ color: isMuted ? '#71717a' : getVolumeColor(volume) }}
                     >
                       {isMuted ? 'Muted' : `${Math.round(volume * 100)}%`}
                     </span>
                   </div>
 
-                  <div className="w-px h-4 bg-slate-800 mx-0.5" />
+                  <div className="w-px h-4 bg-[#2c2c34] mx-0.5" />
+
+                  {/* Rotate Video Button (Fullscreen Only) */}
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      rotateClockwise();
+                      resetInactivityTimer();
+                    }}
+                    className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg font-medium text-xs border transition-colors cursor-pointer ${
+                      rotation !== 0
+                        ? 'bg-blue-500/15 hover:bg-blue-500/25 text-blue-300 border-blue-500/45'
+                        : 'bg-[#1c1c22] hover:bg-[#26262e] text-zinc-200 hover:text-white border-[#2e2e36]'
+                    }`}
+                    title={`Rotate Video 90° clockwise (${rotation}° → ${(rotation + 90) % 360}°)`}
+                    aria-label={`Rotate video clockwise. Current rotation: ${rotation} degrees`}
+                  >
+                    <RotateCw className={`w-3.5 h-3.5 stroke-[1.75] ${rotation !== 0 ? 'text-blue-400' : 'text-zinc-300'}`} />
+                    {rotation !== 0 && (
+                      <span className="font-mono text-[10px] leading-none">{rotation}°</span>
+                    )}
+                  </button>
 
                   {/* Exit Fullscreen Button */}
                   <button
@@ -1183,10 +1232,10 @@ export const VideoPlayer = forwardRef<VideoPlayerRef, VideoPlayerProps>(
                       e.stopPropagation();
                       toggleFullscreen();
                     }}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs border border-slate-700 shadow-sm transition-all hover:scale-105 active:scale-95"
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#1c1c22] hover:bg-[#26262e] text-zinc-100 font-medium text-xs border border-[#2e2e36] transition-colors cursor-pointer"
                     title="Exit Fullscreen (F)"
                   >
-                    <Minimize2 className="w-3.5 h-3.5 text-cyan-400" />
+                    <Minimize2 className="w-3.5 h-3.5 text-zinc-300 stroke-[1.75]" />
                     <span>Exit Fullscreen</span>
                   </button>
                 </div>
@@ -1196,23 +1245,22 @@ export const VideoPlayer = forwardRef<VideoPlayerRef, VideoPlayerProps>(
         ) : (
           /* Empty / Upload State */
           <div className="flex flex-col items-center justify-center text-center p-8 max-w-lg z-10">
-            <div className="relative mb-6">
-              <div className="absolute -inset-2 rounded-3xl bg-gradient-to-r from-cyan-500 to-indigo-500 opacity-30 blur-xl animate-pulse"></div>
-              <div className="relative w-24 h-24 rounded-3xl bg-gradient-to-b from-slate-800 to-slate-900 border border-slate-700/80 flex items-center justify-center text-cyan-400 shadow-2xl group-hover:scale-105 transition-transform">
-                <Video className="w-12 h-12 text-cyan-400" />
+            <div className="mb-5">
+              <div className="w-16 h-16 rounded-2xl bg-[#141418] border border-[#26262d] flex items-center justify-center text-zinc-400">
+                <Video className="w-7 h-7 stroke-[1.5]" />
               </div>
             </div>
 
-            <h3 className="text-2xl font-extrabold text-white mb-2 tracking-tight">
+            <h3 className="text-xl font-semibold text-zinc-100 mb-2 tracking-tight">
               Ready to Load Video(s)
             </h3>
-            <p className="text-sm text-slate-400 mb-6 leading-relaxed max-w-md">
+            <p className="text-sm text-zinc-400 mb-6 leading-relaxed max-w-md">
               Upload one or multiple videos to build your multi-deck sampler. Use hotkeys to instantly trigger scenes across different videos in real time.
             </p>
 
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 w-full max-w-md">
-              <label className="w-full sm:w-auto flex-1 flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-cyan-500 via-sky-500 to-indigo-600 hover:from-cyan-400 hover:via-sky-400 hover:to-indigo-500 text-white font-bold text-xs shadow-xl shadow-cyan-500/25 cursor-pointer transition-all hover:scale-102 active:scale-98">
-                <Upload className="w-4 h-4" />
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-2.5 w-full max-w-sm">
+              <label className="w-full sm:w-auto flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 active:bg-blue-700 text-white font-semibold text-xs border border-blue-500/50 cursor-pointer transition-colors">
+                <Upload className="w-3.5 h-3.5 stroke-[2]" />
                 <span>Upload Video Files</span>
                 <input
                   type="file"
@@ -1233,24 +1281,22 @@ export const VideoPlayer = forwardRef<VideoPlayerRef, VideoPlayerProps>(
                 <button
                   type="button"
                   onClick={onOpenLinkVideo}
-                  className="w-full sm:w-auto flex-1 flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-slate-800/90 hover:bg-slate-750 text-slate-200 hover:text-white font-bold text-xs border border-slate-700 shadow-xl transition-all hover:scale-102 active:scale-98 cursor-pointer"
+                  className="w-full sm:w-auto flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#1c1c21] hover:bg-[#26262d] text-zinc-200 hover:text-white font-medium text-xs border border-[#2e2e36] transition-colors cursor-pointer"
                 >
-                  <Link2 className="w-4 h-4 text-cyan-400" />
+                  <Link2 className="w-3.5 h-3.5 text-zinc-400 stroke-[1.75]" />
                   <span>Link Video URL</span>
                 </button>
               )}
             </div>
 
             {/* Supported Formats */}
-            <div className="flex items-center gap-1.5 mt-5">
-              <span className="text-[11px] text-slate-400 font-semibold mr-1">Formats:</span>
-              {['MP4', 'WEBM', 'MOV', 'MKV'].map((fmt) => (
-                <span
-                  key={fmt}
-                  className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-slate-900/90 text-cyan-400/90 border border-slate-800"
-                >
-                  {fmt}
-                </span>
+            <div className="flex items-center gap-1.5 mt-5 text-[11px] text-zinc-500">
+              <span className="font-medium mr-0.5">Formats:</span>
+              {['MP4', 'WEBM', 'MOV', 'MKV'].map((fmt, idx) => (
+                <React.Fragment key={fmt}>
+                  {idx > 0 && <span aria-hidden="true" className="text-zinc-700">·</span>}
+                  <span className="font-mono text-[11px] text-zinc-400">{fmt}</span>
+                </React.Fragment>
               ))}
             </div>
           </div>
@@ -1258,9 +1304,9 @@ export const VideoPlayer = forwardRef<VideoPlayerRef, VideoPlayerProps>(
 
         {/* Drag Over Visual Indicator */}
         {isDraggingFile && (
-          <div className="absolute inset-0 bg-gradient-to-b from-cyan-950/80 to-indigo-950/80 border-4 border-cyan-400 border-dashed rounded-2xl flex flex-col items-center justify-center z-50 backdrop-blur-md pointer-events-none">
-            <Upload className="w-16 h-16 text-cyan-300 animate-bounce mb-3" />
-            <span className="text-xl font-extrabold text-white drop-shadow-md">
+          <div className="absolute inset-0 bg-[#0c0c0e]/92 border-2 border-blue-500 border-dashed rounded-xl flex flex-col items-center justify-center z-50 pointer-events-none">
+            <Upload className="w-10 h-10 text-blue-400 mb-3 stroke-[1.75]" />
+            <span className="text-base font-semibold text-zinc-100">
               Drop video files to add to LoopDeck
             </span>
           </div>

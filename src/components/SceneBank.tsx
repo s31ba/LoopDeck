@@ -79,27 +79,26 @@ const SceneBankItem: React.FC<SceneBankItemProps> = ({
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
       style={{
-        borderColor: isActive ? accentColor : `${accentColor}35`,
-        backgroundColor: isActive ? `${accentColor}18` : 'rgba(10, 15, 26, 0.85)',
+        borderColor: isActive ? accentColor : `${accentColor}40`,
+        backgroundColor: isActive ? `${accentColor}16` : '#0e0e11',
       }}
-      className={`w-full flex items-center justify-between gap-2.5 p-2 rounded-xl transition-all cursor-pointer group border relative overflow-hidden ${
+      className={`w-full flex items-center justify-between gap-2.5 p-2 rounded-lg transition-colors cursor-pointer group border relative overflow-hidden ${
         isActive
-          ? 'shadow-lg text-white'
-          : 'hover:border-opacity-70 text-slate-300 hover:bg-slate-900/90'
+          ? 'text-zinc-100'
+          : 'text-zinc-300 hover:bg-[#1a1a1f]'
       }`}
       title={`Video: ${videoName} | Scene: ${scene.name} (Hotkey: ${scene.hotkey || 'None'})`}
     >
       {/* Unique Source Video Vertical Color Accent Strip */}
       <div
-        className="w-1.5 h-14 rounded-full shrink-0 transition-transform duration-200 group-hover:scale-y-110"
+        className="w-1 h-14 rounded-full shrink-0 transition-opacity duration-150 opacity-85 group-hover:opacity-100"
         style={{
           backgroundColor: accentColor,
-          boxShadow: `0 0 8px ${accentColor}60`,
         }}
       />
 
       {/* 1. Scene Thumbnail with Hover Video Preview (No Scene Number) */}
-      <div className="relative flex-1 h-20 rounded-lg overflow-hidden bg-black border border-slate-800/80 flex items-center justify-center shadow-inner">
+      <div className="relative flex-1 h-20 rounded-md overflow-hidden bg-black border border-[#24242a] flex items-center justify-center">
         {/* Static Thumbnail Image */}
         {thumbnail ? (
           <img
@@ -110,8 +109,8 @@ const SceneBankItem: React.FC<SceneBankItemProps> = ({
             }`}
           />
         ) : (
-          <div className="w-full h-full flex flex-col items-center justify-center bg-slate-950 text-slate-600">
-            <Film className="w-5 h-5 text-cyan-500/50 animate-pulse" />
+          <div className="w-full h-full flex flex-col items-center justify-center bg-[#0c0c0e] text-zinc-600">
+            <Film className="w-5 h-5 text-zinc-600 stroke-[1.5]" />
           </div>
         )}
 
@@ -133,8 +132,8 @@ const SceneBankItem: React.FC<SceneBankItemProps> = ({
 
         {/* Hover Preview Indicator Badge */}
         {isHovering && videoSrc && (
-          <div className="absolute top-1 left-1 z-20 flex items-center gap-1 bg-black/85 backdrop-blur-xs text-cyan-300 px-1.5 py-0.5 rounded text-[8px] font-mono font-bold border border-cyan-500/60 shadow">
-            <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-ping" />
+          <div className="absolute top-1 left-1 z-20 flex items-center gap-1 bg-[#121216]/90 text-zinc-100 px-1.5 py-0.5 rounded text-[8px] font-mono font-semibold border border-[#3a3a44]">
+            <span className="w-1.5 h-1.5 rounded-full bg-blue-400" />
             PREVIEW
           </div>
         )}
@@ -142,15 +141,15 @@ const SceneBankItem: React.FC<SceneBankItemProps> = ({
         {/* Active playing indicator badge */}
         {isActive && (
           <div
-            className="absolute top-1 right-1 z-20 flex items-center gap-1 px-1.5 py-0.5 rounded text-[8px] font-mono font-black border shadow"
+            className="absolute top-1 right-1 z-20 flex items-center gap-1 px-1.5 py-0.5 rounded text-[8px] font-mono font-semibold border"
             style={{
-              backgroundColor: 'rgba(0, 0, 0, 0.85)',
+              backgroundColor: 'rgba(12, 12, 14, 0.9)',
               color: accentColor,
-              borderColor: `${accentColor}80`,
+              borderColor: `${accentColor}70`,
             }}
           >
             <span
-              className="w-1.5 h-1.5 rounded-full animate-ping"
+              className="w-1.5 h-1.5 rounded-full animate-pulse"
               style={{ backgroundColor: accentColor }}
             />
             PLAYING
@@ -160,7 +159,7 @@ const SceneBankItem: React.FC<SceneBankItemProps> = ({
         {/* VR indicator badge */}
         {isVR && (
           <div
-            className="absolute bottom-1 left-1 z-20 flex items-center gap-0.5 bg-black/85 backdrop-blur-xs text-cyan-300 px-1 py-0.2 rounded text-[7px] font-mono font-black border border-cyan-500/50 shadow"
+            className="absolute bottom-1 left-1 z-20 flex items-center gap-0.5 bg-[#121216]/90 text-blue-300 px-1 py-0.2 rounded text-[7px] font-mono font-semibold border border-blue-500/40"
             title={scene.vrView ? `VR View: Yaw ${Math.round(scene.vrView.yaw)}°, Pitch ${Math.round(scene.vrView.pitch)}°` : 'VR'}
           >
             VR{scene.vrView ? ` [${Math.round(scene.vrView.yaw)}°]` : ''}
@@ -170,10 +169,10 @@ const SceneBankItem: React.FC<SceneBankItemProps> = ({
 
       {/* 2. Assigned Hotkey */}
       <div
-        className={`font-mono text-xs font-extrabold min-w-[34px] h-9 px-2 rounded-lg flex items-center justify-center border shadow-sm uppercase shrink-0 transition-colors ${
+        className={`font-mono text-xs font-semibold min-w-[34px] h-9 px-2 rounded-md flex items-center justify-center border uppercase shrink-0 transition-colors ${
           isActive
-            ? 'text-slate-950 font-black shadow-md'
-            : 'bg-slate-900 text-amber-300 border-slate-800 group-hover:border-amber-500/40 group-hover:bg-slate-850'
+            ? 'text-zinc-950 font-bold'
+            : 'bg-[#1c1c21] text-zinc-200 border-[#2e2e36] group-hover:border-[#42424d] group-hover:bg-[#24242b]'
         }`}
         style={
           isActive
@@ -197,15 +196,15 @@ export const SceneBank: React.FC<SceneBankProps> = ({
   onActivateScene,
 }) => {
   return (
-    <div className="w-full bg-slate-900/90 border border-slate-800/80 rounded-2xl p-3.5 shadow-xl backdrop-blur-md flex flex-col h-full overflow-hidden select-none">
+    <div className="w-full bg-[#141417] border border-[#24242a] rounded-xl p-3.5 flex flex-col h-full overflow-hidden select-none">
       {/* Compact Header */}
-      <div className="flex items-center justify-between px-1 pb-3 border-b border-slate-800/80 mb-2.5 shrink-0">
+      <div className="flex items-center justify-between px-1 pb-3 border-b border-[#24242a] mb-2.5 shrink-0">
         <div className="flex items-center gap-2">
-          <div className="p-1.5 rounded-lg bg-cyan-500/20 text-cyan-400 border border-cyan-500/30">
-            <Layers className="w-3.5 h-3.5" />
+          <div className="p-1.5 rounded-lg bg-[#1c1c21] text-blue-400 border border-[#2a2a31]">
+            <Layers className="w-3.5 h-3.5 stroke-[1.75]" />
           </div>
           <div>
-            <h3 className="text-xs font-extrabold text-white tracking-wider uppercase">
+            <h3 className="text-xs font-semibold text-zinc-100 tracking-wider uppercase">
               Scene Bank
             </h3>
           </div>
@@ -214,14 +213,13 @@ export const SceneBank: React.FC<SceneBankProps> = ({
         <div className="flex items-center gap-2">
           {/* Loaded video color dots */}
           {videos.length > 1 && (
-            <div className="flex items-center gap-1 bg-slate-950 px-2 py-1 rounded-full border border-slate-800">
+            <div className="flex items-center gap-1 bg-[#0e0e11] px-2 py-1 rounded-md border border-[#24242a]">
               {videos.map((v) => (
                 <span
                   key={v.id}
                   className="w-2 h-2 rounded-full"
                   style={{
-                    backgroundColor: v.color || '#06b6d4',
-                    boxShadow: `0 0 4px ${v.color || '#06b6d4'}80`,
+                    backgroundColor: v.color || '#3b82f6',
                   }}
                   title={v.name}
                 />
@@ -229,7 +227,7 @@ export const SceneBank: React.FC<SceneBankProps> = ({
             </div>
           )}
 
-          <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-slate-950 text-cyan-300 border border-slate-800">
+          <span className="text-[10px] font-mono font-medium px-2 py-0.5 rounded-md bg-[#1c1c21] text-zinc-300 border border-[#2a2a31]">
             {scenes.length} {scenes.length === 1 ? 'scene' : 'scenes'}
           </span>
         </div>
@@ -238,10 +236,10 @@ export const SceneBank: React.FC<SceneBankProps> = ({
       {/* Single-Column Scrollable List of All Scenes across Every Video */}
       <div className="flex-1 overflow-y-auto space-y-2 pr-1 min-h-0 custom-scrollbar">
         {scenes.length === 0 ? (
-          <div className="h-full flex flex-col items-center justify-center p-4 text-center text-slate-500">
-            <Film className="w-8 h-8 text-slate-700 mb-2 stroke-[1.5]" />
-            <p className="text-xs font-semibold text-slate-400">Scene Bank Empty</p>
-            <p className="text-[11px] text-slate-500 mt-1 max-w-[170px]">
+          <div className="h-full flex flex-col items-center justify-center p-4 text-center text-zinc-500">
+            <Film className="w-8 h-8 text-zinc-700 mb-2 stroke-[1.5]" />
+            <p className="text-xs font-semibold text-zinc-400">Scene Bank Empty</p>
+            <p className="text-[11px] text-zinc-500 mt-1 max-w-[170px]">
               Use Record Scene to populate the deck.
             </p>
           </div>
@@ -251,7 +249,7 @@ export const SceneBank: React.FC<SceneBankProps> = ({
             const parentVideo = videos.find((v) => v.id === scene.videoId);
             const thumb = thumbnails[scene.id] || parentVideo?.thumbnail;
             const videoSrc = parentVideo?.src || (scene.videoId === activeVideoSrc ? activeVideoSrc : null);
-            const accentColor = parentVideo?.color || scene.color || '#06b6d4';
+            const accentColor = parentVideo?.color || scene.color || '#3b82f6';
             const videoName = parentVideo?.name || scene.videoName || 'Video';
             const isVR = !!parentVideo?.vrSettings?.enabled;
 

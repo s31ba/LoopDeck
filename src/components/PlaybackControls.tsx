@@ -62,9 +62,11 @@ export const PlaybackControls: React.FC<PlaybackControlsProps> = ({
   const seekbarRef = useRef<HTMLInputElement>(null);
   const speedOptions = [0.25, 0.5, 0.75, 1, 1.25, 1.5, 2];
 
+  const seekProgress = duration > 0 ? Math.max(0, Math.min(100, (currentTime / duration) * 100)) : 0;
+
   return (
-    <div className="w-full bg-slate-900/90 border border-slate-800/80 rounded-2xl px-5 py-3.5 flex flex-col gap-3 shadow-xl backdrop-blur-md select-none">
-      {/* High-visibility Seek Bar with Gradient Track */}
+    <div className="w-full bg-[#141417] border border-[#24242a] rounded-xl px-4 py-3 flex flex-col gap-3 select-none">
+      {/* Seek Bar */}
       <div className="relative flex items-center group">
         <input
           ref={seekbarRef}
@@ -74,32 +76,35 @@ export const PlaybackControls: React.FC<PlaybackControlsProps> = ({
           step="0.01"
           value={currentTime}
           onChange={(e) => onSeek(parseFloat(e.target.value))}
-          className="w-full h-2.5 bg-slate-950 rounded-lg appearance-none cursor-pointer accent-cyan-400 hover:accent-cyan-300 transition-all focus:outline-none border border-slate-800"
+          style={{
+            background: `linear-gradient(to right, #3b82f6 0%, #3b82f6 ${seekProgress}%, #27272d ${seekProgress}%, #27272d 100%)`,
+          }}
+          className="w-full h-1.5 rounded-full appearance-none cursor-pointer transition-colors focus:outline-none"
         />
       </div>
 
       {/* Control Buttons Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 text-slate-300">
+      <div className="flex flex-wrap items-center justify-between gap-2.5 text-zinc-300">
         {/* Left Controls: Play/Pause, Step Frames, Prev/Next Scene */}
-        <div className="flex items-center gap-2">
-          {/* Main Play / Pause Button with Vibrant Gradient */}
+        <div className="flex items-center gap-1.5">
+          {/* Main Play / Pause Button */}
           <button
             onClick={onTogglePlay}
-            className={`px-4 py-2 rounded-xl text-white font-bold flex items-center justify-center gap-1.5 transition-all shadow-lg hover:scale-104 active:scale-96 ${
+            className={`px-3.5 py-2 rounded-lg font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer border ${
               isPlaying
-                ? 'bg-gradient-to-r from-amber-500 to-orange-600 shadow-amber-500/25'
-                : 'bg-gradient-to-r from-cyan-500 via-sky-500 to-indigo-600 shadow-cyan-500/30'
+                ? 'bg-[#26262d] hover:bg-[#303039] text-zinc-100 border-[#383842]'
+                : 'bg-blue-600 hover:bg-blue-500 active:bg-blue-700 text-white border-blue-500/60'
             }`}
             title="Play / Pause (Space)"
           >
             {isPlaying ? (
               <>
-                <Pause className="w-4 h-4 fill-white" />
+                <Pause className="w-3.5 h-3.5 fill-current" />
                 <span className="text-xs">Pause</span>
               </>
             ) : (
               <>
-                <Play className="w-4 h-4 fill-white ml-0.5" />
+                <Play className="w-3.5 h-3.5 fill-current ml-0.5" />
                 <span className="text-xs">Play</span>
               </>
             )}
@@ -108,74 +113,74 @@ export const PlaybackControls: React.FC<PlaybackControlsProps> = ({
           {/* Frame Step Back */}
           <button
             onClick={() => onStepFrame(-1)}
-            className="p-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700/80 transition-all hover:scale-105 active:scale-95 shadow-sm"
+            className="p-2 rounded-lg bg-[#1c1c21] hover:bg-[#26262d] text-zinc-300 hover:text-white border border-[#2a2a31] transition-colors cursor-pointer"
             title="Step Back 1 Frame (-0.033s)"
           >
-            <ChevronLeft className="w-4 h-4" />
+            <ChevronLeft className="w-4 h-4 stroke-[1.75]" />
           </button>
 
           {/* Frame Step Forward */}
           <button
             onClick={() => onStepFrame(1)}
-            className="p-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700/80 transition-all hover:scale-105 active:scale-95 shadow-sm"
+            className="p-2 rounded-lg bg-[#1c1c21] hover:bg-[#26262d] text-zinc-300 hover:text-white border border-[#2a2a31] transition-colors cursor-pointer"
             title="Step Forward 1 Frame (+0.033s)"
           >
-            <ChevronRight className="w-4 h-4" />
+            <ChevronRight className="w-4 h-4 stroke-[1.75]" />
           </button>
 
-          <div className="h-5 w-px bg-slate-800 mx-1" />
+          <div className="h-5 w-px bg-[#26262d] mx-1" />
 
           {/* Prev Scene */}
           <button
             onClick={onPrevScene}
-            className="p-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700/80 transition-all hover:scale-105 active:scale-95 shadow-sm"
+            className="p-2 rounded-lg bg-[#1c1c21] hover:bg-[#26262d] text-zinc-300 hover:text-white border border-[#2a2a31] transition-colors cursor-pointer"
             title="Jump to Previous Scene"
           >
-            <SkipBack className="w-4 h-4" />
+            <SkipBack className="w-4 h-4 stroke-[1.75]" />
           </button>
 
           {/* Next Scene */}
           <button
             onClick={onNextScene}
-            className="p-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700/80 transition-all hover:scale-105 active:scale-95 shadow-sm"
+            className="p-2 rounded-lg bg-[#1c1c21] hover:bg-[#26262d] text-zinc-300 hover:text-white border border-[#2a2a31] transition-colors cursor-pointer"
             title="Jump to Next Scene"
           >
-            <SkipForward className="w-4 h-4" />
+            <SkipForward className="w-4 h-4 stroke-[1.75]" />
           </button>
 
-          {/* Stop Scene Loop (Vibrant pulsing banner when looping) */}
+          {/* Stop Scene Loop */}
           {isSceneLooping && (
             <button
               onClick={onStopSceneLoop}
-              className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 hover:text-white border border-rose-500/50 text-xs font-bold transition-all animate-pulse shadow-md shadow-rose-500/20"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-red-500/15 hover:bg-red-500/25 text-red-300 hover:text-red-200 border border-red-500/40 text-xs font-medium transition-colors cursor-pointer"
               title="Stop Scene Loop and return to normal playback (Esc)"
             >
-              <Square className="w-3.5 h-3.5 fill-rose-400" />
+              <Square className="w-3 h-3 fill-red-400 text-red-400" />
               <span>Stop Loop (Esc)</span>
             </button>
           )}
 
-          {/* High Contrast Time Display */}
-          <div className="font-mono text-xs sm:text-sm text-slate-300 ml-2 px-3 py-1.5 rounded-xl bg-slate-950/80 border border-slate-800 flex items-center gap-1.5 shadow-inner">
-            <span className="text-cyan-400 font-bold tracking-tight">{formatTimestamp(currentTime)}</span>
-            <span className="text-slate-600 font-semibold">/</span>
-            <span className="text-slate-400 font-medium">{formatTimestamp(duration)}</span>
+          {/* Time Display */}
+          <div className="font-mono text-xs sm:text-[13px] text-zinc-400 ml-1.5 px-3 py-1.5 rounded-lg bg-[#0e0e11] border border-[#24242a] flex items-center gap-1.5">
+            <span className="text-zinc-100 font-medium">{formatTimestamp(currentTime)}</span>
+            <span className="text-zinc-600">/</span>
+            <span className="text-zinc-500">{formatTimestamp(duration)}</span>
           </div>
         </div>
 
         {/* Right Controls: Playback Rate, Volume, Fullscreen */}
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2">
           {/* Playback Speed Selector */}
-          <div className="flex items-center gap-1.5 bg-slate-800/80 border border-slate-700/80 rounded-xl px-2.5 py-1 shadow-sm">
-            <FastForward className="w-3.5 h-3.5 text-cyan-400" />
+          <div className="flex items-center gap-1.5 bg-[#1c1c21] border border-[#2a2a31] rounded-lg px-2.5 py-1">
+            <FastForward className="w-3.5 h-3.5 text-zinc-400 stroke-[1.75]" />
             <select
               value={playbackRate}
               onChange={(e) => onPlaybackRateChange(parseFloat(e.target.value))}
-              className="bg-transparent text-xs text-white font-mono font-bold py-1 pr-1 focus:outline-none cursor-pointer"
+              className="bg-transparent text-xs text-zinc-100 font-mono font-medium py-0.5 pr-1 focus:outline-none cursor-pointer"
               title="Playback Speed"
             >
               {speedOptions.map((rate) => (
-                <option key={rate} value={rate} className="bg-slate-950 text-white">
+                <option key={rate} value={rate} className="bg-[#141417] text-zinc-100">
                   {rate}x
                 </option>
               ))}
@@ -187,10 +192,10 @@ export const PlaybackControls: React.FC<PlaybackControlsProps> = ({
             <button
               type="button"
               onClick={onToggleRepeatWholeVideo}
-              className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-xs font-bold transition-all shadow-sm cursor-pointer ${
+              className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs font-medium transition-colors cursor-pointer ${
                 repeatWholeVideo
-                  ? 'bg-cyan-500/20 text-cyan-300 border-cyan-500/50 shadow-cyan-500/20 shadow-md ring-1 ring-cyan-400/40'
-                  : 'bg-slate-800/80 hover:bg-slate-750 text-slate-400 hover:text-slate-200 border-slate-700/80'
+                  ? 'bg-blue-500/15 text-blue-300 border-blue-500/45 hover:bg-blue-500/20'
+                  : 'bg-[#1c1c21] hover:bg-[#26262d] text-zinc-400 hover:text-zinc-200 border-[#2a2a31]'
               }`}
               title={
                 repeatWholeVideo
@@ -199,8 +204,8 @@ export const PlaybackControls: React.FC<PlaybackControlsProps> = ({
               }
             >
               <Repeat
-                className={`w-3.5 h-3.5 transition-transform ${
-                  repeatWholeVideo ? 'text-cyan-400 scale-110' : 'text-slate-400'
+                className={`w-3.5 h-3.5 stroke-[1.75] ${
+                  repeatWholeVideo ? 'text-blue-400' : 'text-zinc-500'
                 }`}
               />
               <span className="font-mono text-[11px]">
@@ -210,17 +215,17 @@ export const PlaybackControls: React.FC<PlaybackControlsProps> = ({
           )}
 
           {/* Volume Control (0% to 200% range with smooth Green -> Yellow -> Red color transition) */}
-          <div className="flex items-center gap-2 bg-slate-800/80 border border-slate-700/80 rounded-xl px-3 py-1.5 shadow-sm">
+          <div className="flex items-center gap-2 bg-[#1c1c21] border border-[#2a2a31] rounded-lg px-3 py-1.5">
             <button
               onClick={onToggleMute}
-              className="text-slate-400 hover:text-white transition-colors flex items-center justify-center"
+              className="text-zinc-400 hover:text-white transition-colors flex items-center justify-center cursor-pointer"
               title={isMuted ? 'Unmute (M)' : 'Mute (M)'}
             >
               {isMuted || volume === 0 ? (
-                <VolumeX className="w-4 h-4 text-rose-400" />
+                <VolumeX className="w-4 h-4 text-red-400 stroke-[1.75]" />
               ) : (
                 <Volume2
-                  className="w-4 h-4 transition-colors"
+                  className="w-4 h-4 transition-colors stroke-[1.75]"
                   style={{ color: getVolumeColor(volume) }}
                 />
               )}
@@ -234,18 +239,18 @@ export const PlaybackControls: React.FC<PlaybackControlsProps> = ({
                 value={volume}
                 onChange={(e) => onVolumeChange(parseFloat(e.target.value))}
                 style={getVolumeTrackStyle(volume, isMuted)}
-                className="w-20 sm:w-24 h-1.5 rounded-lg appearance-none cursor-pointer transition-all"
+                className="w-20 sm:w-24 h-1 rounded-full appearance-none cursor-pointer transition-colors"
                 title={`Volume: ${Math.round(volume * 100)}%${isMuted ? ' (Muted)' : ''}`}
               />
               {/* 100% midpoint marker (unity gain default) */}
               <div
-                className="absolute left-1/2 top-0 bottom-0 w-0.5 pointer-events-none bg-slate-900/90 -translate-x-1/2"
+                className="absolute left-1/2 top-0 bottom-0 w-0.5 pointer-events-none bg-[#1c1c21] -translate-x-1/2"
                 title="100% (Default Volume)"
               />
             </div>
             <span
-              className="font-mono text-xs font-bold min-w-[42px] text-right transition-colors"
-              style={{ color: isMuted ? '#94a3b8' : getVolumeColor(volume) }}
+              className="font-mono text-[11px] font-medium min-w-[40px] text-right transition-colors"
+              style={{ color: isMuted ? '#71717a' : getVolumeColor(volume) }}
             >
               {isMuted ? 'Muted' : `${Math.round(volume * 100)}%`}
             </span>
@@ -254,10 +259,10 @@ export const PlaybackControls: React.FC<PlaybackControlsProps> = ({
           {/* Fullscreen Button */}
           <button
             onClick={onToggleFullscreen}
-            className="p-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700/80 transition-all hover:scale-105 active:scale-95 shadow-sm"
+            className="p-2 rounded-lg bg-[#1c1c21] hover:bg-[#26262d] text-zinc-300 hover:text-white border border-[#2a2a31] transition-colors cursor-pointer"
             title="Toggle Fullscreen"
           >
-            <Maximize2 className="w-4 h-4" />
+            <Maximize2 className="w-4 h-4 stroke-[1.75]" />
           </button>
         </div>
       </div>

@@ -71,166 +71,166 @@ export const HotkeysSidebar: React.FC<HotkeysSidebarProps> = ({
   return (
     <div className="w-full flex flex-col gap-4">
       {/* Block Card 1: Keyboard Hotkeys Sampler Pad */}
-      <div className="bg-slate-900/90 border border-slate-800/80 rounded-2xl p-5 shadow-xl backdrop-blur-md flex flex-col gap-3.5">
-        <div className="flex items-center justify-between border-b border-slate-800/80 pb-3">
+      <div className="bg-[#141417] border border-[#24242a] rounded-xl p-5 flex flex-col gap-3.5">
+        <div className="flex items-center justify-between border-b border-[#24242a] pb-3">
           <div className="flex items-center gap-2.5">
-            <div className="p-2 rounded-xl bg-cyan-500/20 text-cyan-400 border border-cyan-500/30">
-              <Keyboard className="w-4 h-4" />
+            <div className="p-2 rounded-lg bg-[#1c1c21] text-blue-400 border border-[#2a2a31]">
+              <Keyboard className="w-4 h-4 stroke-[1.75]" />
             </div>
             <div>
-              <h3 className="text-sm font-extrabold text-white tracking-wide">Performance Hotkeys</h3>
-              <p className="text-[11px] text-slate-400">Instantly calls up scene from any video</p>
+              <h3 className="text-sm font-semibold text-zinc-100 tracking-wide">Performance Hotkeys</h3>
+              <p className="text-[11px] text-zinc-500">Instantly calls up scene from any video</p>
             </div>
           </div>
 
           <button
             onClick={onToggleSound}
-            className={`px-2.5 py-1.5 rounded-xl text-xs flex items-center gap-1.5 border transition-all ${
+            className={`px-2.5 py-1.5 rounded-lg text-xs flex items-center gap-1.5 border transition-colors ${
               soundEnabled
-                ? 'bg-cyan-500/20 text-cyan-300 border-cyan-500/40 shadow-sm'
-                : 'bg-slate-800 text-slate-400 border-slate-700'
+                ? 'bg-blue-500/15 text-blue-300 border-blue-500/40'
+                : 'bg-[#1c1c21] text-zinc-400 border-[#2a2a31] hover:text-zinc-200'
             }`}
             title="Toggle audible click sound on hotkey triggers"
           >
-            {soundEnabled ? <Volume2 className="w-3.5 h-3.5" /> : <VolumeX className="w-3.5 h-3.5" />}
-            <span className="text-[10px] font-bold">Chime</span>
+            {soundEnabled ? <Volume2 className="w-3.5 h-3.5 stroke-[1.75]" /> : <VolumeX className="w-3.5 h-3.5 stroke-[1.75]" />}
+            <span className="text-[10px] font-semibold">Chime</span>
           </button>
         </div>
 
         {/* Group 1: Playback & Timing */}
         <div className="flex flex-col gap-2">
-          <div className="flex items-center gap-1.5 text-[11px] font-bold text-slate-400 uppercase tracking-wider px-0.5">
-            <Play className="w-3 h-3 text-cyan-400" />
+          <div className="flex items-center gap-1.5 text-[11px] font-semibold text-zinc-500 uppercase tracking-wider px-0.5">
+            <Play className="w-3 h-3 text-zinc-400 stroke-[1.75]" />
             <span>Playback & Timing</span>
           </div>
           <div className="grid grid-cols-2 gap-2 text-xs">
-            <div className="flex items-center justify-between p-2 rounded-xl bg-slate-950/80 border border-slate-800/80 hover:border-slate-700/80 transition-colors">
-              <span className="font-mono font-extrabold text-amber-300 bg-slate-850 px-2 py-0.5 rounded-lg text-[11px] border border-slate-700 shadow-sm">
+            <div className="flex items-center justify-between p-2 rounded-lg bg-[#0e0e11] border border-[#24242a] hover:border-[#32323b] transition-colors">
+              <span className="font-mono font-semibold text-zinc-200 bg-[#1c1c21] px-2 py-0.5 rounded-md text-[11px] border border-[#2e2e36]">
                 Space
               </span>
-              <span className="text-slate-300 font-semibold text-[11px]">Play/Pause</span>
+              <span className="text-zinc-400 font-medium text-[11px]">Play/Pause</span>
             </div>
 
-            <div className="flex items-center justify-between p-2 rounded-xl bg-slate-950/80 border border-slate-800/80 hover:border-slate-700/80 transition-colors">
-              <span className="font-mono font-extrabold text-rose-300 bg-rose-950/80 px-2 py-0.5 rounded-lg text-[11px] border border-rose-800/60 shadow-sm">
+            <div className="flex items-center justify-between p-2 rounded-lg bg-[#0e0e11] border border-[#24242a] hover:border-[#32323b] transition-colors">
+              <span className="font-mono font-semibold text-red-300 bg-red-500/10 px-2 py-0.5 rounded-md text-[11px] border border-red-500/25">
                 Esc
               </span>
-              <span className="text-slate-300 font-semibold text-[11px]">Stop Loop</span>
+              <span className="text-zinc-400 font-medium text-[11px]">Stop Loop</span>
             </div>
 
-            <div className="flex items-center justify-between p-2 rounded-xl bg-slate-950/80 border border-slate-800/80 hover:border-slate-700/80 transition-colors">
-              <span className="font-mono font-extrabold text-cyan-300 bg-slate-850 px-2 py-0.5 rounded-lg text-[11px] border border-slate-700 shadow-sm">
+            <div className="flex items-center justify-between p-2 rounded-lg bg-[#0e0e11] border border-[#24242a] hover:border-[#32323b] transition-colors">
+              <span className="font-mono font-semibold text-zinc-200 bg-[#1c1c21] px-2 py-0.5 rounded-md text-[11px] border border-[#2e2e36]">
                 ← / →
               </span>
-              <span className="text-slate-300 font-semibold text-[11px]">Seek ±5s</span>
+              <span className="text-zinc-400 font-medium text-[11px]">Seek ±5s</span>
             </div>
 
-            <div className="flex items-center justify-between p-2 rounded-xl bg-slate-950/80 border border-slate-800/80 hover:border-slate-700/80 transition-colors">
-              <span className="font-mono font-extrabold text-cyan-300 bg-slate-850 px-2 py-0.5 rounded-lg text-[11px] border border-slate-700 shadow-sm">
+            <div className="flex items-center justify-between p-2 rounded-lg bg-[#0e0e11] border border-[#24242a] hover:border-[#32323b] transition-colors">
+              <span className="font-mono font-semibold text-zinc-200 bg-[#1c1c21] px-2 py-0.5 rounded-md text-[11px] border border-[#2e2e36]">
                 &lt; / &gt;
               </span>
-              <span className="text-slate-300 font-semibold text-[11px]">Speed ±</span>
+              <span className="text-zinc-400 font-medium text-[11px]">Speed ±</span>
             </div>
           </div>
         </div>
 
         {/* Group 2: Audio & Display */}
-        <div className="flex flex-col gap-2 pt-1 border-t border-slate-800/60">
-          <div className="flex items-center gap-1.5 text-[11px] font-bold text-slate-400 uppercase tracking-wider px-0.5">
-            <Sliders className="w-3 h-3 text-emerald-400" />
+        <div className="flex flex-col gap-2 pt-2 border-t border-[#24242a]">
+          <div className="flex items-center gap-1.5 text-[11px] font-semibold text-zinc-500 uppercase tracking-wider px-0.5">
+            <Sliders className="w-3 h-3 text-zinc-400 stroke-[1.75]" />
             <span>Audio & Display</span>
           </div>
           <div className="grid grid-cols-2 gap-2 text-xs">
-            <div className="flex items-center justify-between p-2 rounded-xl bg-slate-950/80 border border-slate-800/80 hover:border-slate-700/80 transition-colors">
-              <span className="font-mono font-extrabold text-emerald-300 bg-slate-850 px-2 py-0.5 rounded-lg text-[11px] border border-slate-700 shadow-sm">
+            <div className="flex items-center justify-between p-2 rounded-lg bg-[#0e0e11] border border-[#24242a] hover:border-[#32323b] transition-colors">
+              <span className="font-mono font-semibold text-zinc-200 bg-[#1c1c21] px-2 py-0.5 rounded-md text-[11px] border border-[#2e2e36]">
                 ↑ / ↓
               </span>
-              <span className="text-slate-300 font-semibold text-[11px]">Volume (0–200%)</span>
+              <span className="text-zinc-400 font-medium text-[11px]">Volume (0–200%)</span>
             </div>
 
-            <div className="flex items-center justify-between p-2 rounded-xl bg-slate-950/80 border border-slate-800/80 hover:border-slate-700/80 transition-colors">
-              <span className="font-mono font-extrabold text-cyan-300 bg-slate-850 px-2.5 py-0.5 rounded-lg text-[11px] border border-slate-700 shadow-sm">
+            <div className="flex items-center justify-between p-2 rounded-lg bg-[#0e0e11] border border-[#24242a] hover:border-[#32323b] transition-colors">
+              <span className="font-mono font-semibold text-zinc-200 bg-[#1c1c21] px-2.5 py-0.5 rounded-md text-[11px] border border-[#2e2e36]">
                 M
               </span>
-              <span className="text-slate-300 font-semibold text-[11px]">Mute</span>
+              <span className="text-zinc-400 font-medium text-[11px]">Mute</span>
             </div>
 
-            <div className="col-span-2 flex items-center justify-between p-2 rounded-xl bg-slate-950/80 border border-slate-800/80 hover:border-slate-700/80 transition-colors">
-              <span className="font-mono font-extrabold text-emerald-300 bg-slate-850 px-2.5 py-0.5 rounded-lg text-[11px] border border-slate-700 shadow-sm">
+            <div className="col-span-2 flex items-center justify-between p-2 rounded-lg bg-[#0e0e11] border border-[#24242a] hover:border-[#32323b] transition-colors">
+              <span className="font-mono font-semibold text-zinc-200 bg-[#1c1c21] px-2.5 py-0.5 rounded-md text-[11px] border border-[#2e2e36]">
                 F
               </span>
-              <span className="text-slate-300 font-semibold text-[11px]">Toggle Fullscreen (MultiBox / Video)</span>
+              <span className="text-zinc-400 font-medium text-[11px]">Toggle Fullscreen (MultiBox / Video)</span>
             </div>
           </div>
         </div>
 
         {/* Group 3: Scenes & Deck */}
-        <div className="flex flex-col gap-2 pt-1 border-t border-slate-800/60">
-          <div className="flex items-center gap-1.5 text-[11px] font-bold text-slate-400 uppercase tracking-wider px-0.5">
-            <Layers className="w-3 h-3 text-rose-400" />
+        <div className="flex flex-col gap-2 pt-2 border-t border-[#24242a]">
+          <div className="flex items-center gap-1.5 text-[11px] font-semibold text-zinc-500 uppercase tracking-wider px-0.5">
+            <Layers className="w-3 h-3 text-zinc-400 stroke-[1.75]" />
             <span>Scenes & Deck</span>
           </div>
           <div className="grid grid-cols-2 gap-2 text-xs">
-            <div className="flex items-center justify-between p-2 rounded-xl bg-slate-950/80 border border-slate-800/80 hover:border-slate-700/80 transition-colors">
-              <span className="font-mono font-extrabold text-rose-400 bg-slate-850 px-2.5 py-0.5 rounded-lg text-[11px] border border-slate-700 shadow-sm">
+            <div className="flex items-center justify-between p-2 rounded-lg bg-[#0e0e11] border border-[#24242a] hover:border-[#32323b] transition-colors">
+              <span className="font-mono font-semibold text-red-300 bg-red-500/10 px-2.5 py-0.5 rounded-md text-[11px] border border-red-500/25">
                 R
               </span>
-              <span className="text-slate-300 font-semibold text-[11px]">Record Scene</span>
+              <span className="text-zinc-400 font-medium text-[11px]">Record Scene</span>
             </div>
 
-            <div className="flex items-center justify-between p-2 rounded-xl bg-slate-950/80 border border-slate-800/80 hover:border-slate-700/80 transition-colors">
-              <span className="font-mono font-extrabold text-rose-400 bg-slate-850 px-2 py-0.5 rounded-lg text-[11px] border border-slate-700 shadow-sm">
+            <div className="flex items-center justify-between p-2 rounded-lg bg-[#0e0e11] border border-[#24242a] hover:border-[#32323b] transition-colors">
+              <span className="font-mono font-semibold text-red-300 bg-red-500/10 px-2 py-0.5 rounded-md text-[11px] border border-red-500/25">
                 Delete
               </span>
-              <span className="text-slate-300 font-semibold text-[11px]">Delete Scene</span>
+              <span className="text-zinc-400 font-medium text-[11px]">Delete Scene</span>
             </div>
 
-            <div className="col-span-2 flex items-center justify-between p-2 rounded-xl bg-slate-950/80 border border-slate-800/80 hover:border-slate-700/80 transition-colors">
-              <span className="font-mono font-extrabold text-indigo-300 bg-slate-850 px-2 py-0.5 rounded-lg text-[11px] border border-slate-700 shadow-sm">
+            <div className="col-span-2 flex items-center justify-between p-2 rounded-lg bg-[#0e0e11] border border-[#24242a] hover:border-[#32323b] transition-colors">
+              <span className="font-mono font-semibold text-zinc-200 bg-[#1c1c21] px-2 py-0.5 rounded-md text-[11px] border border-[#2e2e36]">
                 Shift+Drag
               </span>
-              <span className="text-slate-300 font-semibold text-[11px]">Add Timeline Range</span>
+              <span className="text-zinc-400 font-medium text-[11px]">Add Timeline Range</span>
             </div>
 
-            <div className="col-span-2 flex items-center justify-between p-2 rounded-xl bg-slate-950/80 border border-slate-800/80 hover:border-slate-700/80 transition-colors">
-              <span className="font-mono font-extrabold text-sky-300 bg-slate-850 px-2 py-0.5 rounded-lg text-[11px] border border-slate-700 shadow-sm">
+            <div className="col-span-2 flex items-center justify-between p-2 rounded-lg bg-[#0e0e11] border border-[#24242a] hover:border-[#32323b] transition-colors">
+              <span className="font-mono font-semibold text-zinc-200 bg-[#1c1c21] px-2 py-0.5 rounded-md text-[11px] border border-[#2e2e36]">
                 0-9 / A-Z
               </span>
-              <span className="text-slate-300 font-semibold text-[11px]">Trigger Mapped Scene</span>
+              <span className="text-zinc-400 font-medium text-[11px]">Trigger Mapped Scene</span>
             </div>
           </div>
         </div>
       </div>
 
       {/* Block Card 2: Multi-Video Project Persistence */}
-      <div className="bg-slate-900/90 border border-slate-800/80 rounded-2xl p-5 shadow-xl backdrop-blur-md flex flex-col gap-3.5">
-        <div className="flex items-center justify-between border-b border-slate-800/80 pb-3">
+      <div className="bg-[#141417] border border-[#24242a] rounded-xl p-5 flex flex-col gap-3.5">
+        <div className="flex items-center justify-between border-b border-[#24242a] pb-3">
           <div className="flex items-center gap-2.5">
-            <div className="p-2 rounded-xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
-              <FileJson className="w-4 h-4" />
+            <div className="p-2 rounded-lg bg-[#1c1c21] text-emerald-400 border border-[#2a2a31]">
+              <FileJson className="w-4 h-4 stroke-[1.75]" />
             </div>
             <div>
-              <h3 className="text-sm font-extrabold text-white tracking-wide">Multi-Video Project</h3>
-              <p className="text-[11px] text-slate-400">Save & share performance setup</p>
+              <h3 className="text-sm font-semibold text-zinc-100 tracking-wide">Multi-Video Project</h3>
+              <p className="text-[11px] text-zinc-500">Save & share performance setup</p>
             </div>
           </div>
-          <span className="flex items-center gap-1.5 text-[11px] text-emerald-400 font-bold bg-emerald-500/15 px-2.5 py-1 rounded-full border border-emerald-500/30">
-            <CheckCircle2 className="w-3.5 h-3.5" />
+          <span className="flex items-center gap-1 text-[11px] text-emerald-400 font-medium bg-emerald-500/10 px-2 py-0.5 rounded-md border border-emerald-500/25">
+            <CheckCircle2 className="w-3 h-3 stroke-[1.75]" />
             <span>Saved</span>
           </span>
         </div>
 
         {/* Video & Scene Summary */}
-        <div className="text-xs bg-slate-950/80 p-3 rounded-xl border border-slate-800 flex flex-col gap-1.5">
-          <div className="flex items-center justify-between text-slate-400">
-            <span className="font-semibold">Loaded Videos:</span>
-            <span className="font-bold text-cyan-300 font-mono">
+        <div className="text-xs bg-[#0e0e11] p-3 rounded-lg border border-[#24242a] flex flex-col gap-1.5">
+          <div className="flex items-center justify-between text-zinc-400">
+            <span className="font-medium">Loaded Videos:</span>
+            <span className="font-semibold text-zinc-100 font-mono">
               {videos.length} {videos.length === 1 ? 'file' : 'files'}
             </span>
           </div>
-          <div className="flex items-center justify-between text-slate-400">
-            <span className="font-semibold">Total Scenes:</span>
-            <span className="font-mono font-bold text-white">{scenes.length}</span>
+          <div className="flex items-center justify-between text-zinc-400">
+            <span className="font-medium">Total Scenes:</span>
+            <span className="font-mono font-semibold text-zinc-100">{scenes.length}</span>
           </div>
         </div>
 
@@ -238,19 +238,19 @@ export const HotkeysSidebar: React.FC<HotkeysSidebarProps> = ({
         <div className="grid grid-cols-2 gap-2.5">
           <button
             onClick={onExportProject}
-            className="flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-750 text-cyan-300 hover:text-white border border-slate-700/80 text-xs font-bold transition-all hover:scale-102 active:scale-98 shadow-sm"
+            className="flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg bg-[#1c1c21] hover:bg-[#26262d] text-zinc-200 hover:text-zinc-100 border border-[#2a2a31] hover:border-[#3c3c46] text-xs font-medium transition-colors"
             title="Download multi-video scene configuration as JSON"
           >
-            <Download className="w-4 h-4" />
+            <Download className="w-3.5 h-3.5 text-zinc-400 stroke-[1.75]" />
             <span>Export JSON</span>
           </button>
 
           <button
             onClick={() => fileInputRef.current?.click()}
-            className="flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-750 text-cyan-300 hover:text-white border border-slate-700/80 text-xs font-bold transition-all hover:scale-102 active:scale-98 shadow-sm"
+            className="flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg bg-[#1c1c21] hover:bg-[#26262d] text-zinc-200 hover:text-zinc-100 border border-[#2a2a31] hover:border-[#3c3c46] text-xs font-medium transition-colors"
             title="Load project scene configuration from JSON"
           >
-            <Upload className="w-4 h-4" />
+            <Upload className="w-3.5 h-3.5 text-zinc-400 stroke-[1.75]" />
             <span>Import JSON</span>
           </button>
           <input
@@ -263,12 +263,12 @@ export const HotkeysSidebar: React.FC<HotkeysSidebarProps> = ({
         </div>
 
         {/* Reset Option */}
-        <div className="pt-2 border-t border-slate-800/80">
+        <div className="pt-2 border-t border-[#24242a]">
           <button
             onClick={onResetScenes}
-            className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-slate-850/50 hover:bg-rose-500/20 text-slate-400 hover:text-rose-300 border border-slate-800 hover:border-rose-500/30 text-xs font-semibold transition-all"
+            className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-lg bg-[#0e0e11] hover:bg-red-500/15 text-zinc-400 hover:text-red-300 border border-[#24242a] hover:border-red-500/30 text-xs font-medium transition-colors"
           >
-            <RotateCcw className="w-3.5 h-3.5" />
+            <RotateCcw className="w-3.5 h-3.5 stroke-[1.75]" />
             <span>Clear All Scenes</span>
           </button>
         </div>
